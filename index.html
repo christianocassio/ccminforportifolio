@@ -349,6 +349,103 @@
             animation: fadeIn 1s ease 2.5s forwards;
         }
 
+        /* Avatar com anel giratório (pausa no clique, zoom 4x no duplo clique) */
+        .avatar-wrap {
+            opacity: 0;
+            animation: fadeIn 1.2s ease 0.35s forwards;
+        }
+        .avatar-ring {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 26px;
+            border-radius: 50%;
+            background: conic-gradient(from 200deg, #00ffaa, #0096ff, transparent 60%);
+            padding: 3px;
+            animation: spinAvatar 10s linear infinite;
+            cursor: pointer;
+        }
+        .avatar-ring.paused {
+            animation: none;
+            transform: rotate(0deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .avatar-ring { animation: none; }
+        }
+        @keyframes spinAvatar {
+            to { transform: rotate(360deg); }
+        }
+        .avatar-ring img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #0a0a1a;
+            background: #0a0a1a;
+        }
+
+        /* Lightbox de zoom da foto */
+        .avatar-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 26, 0.92);
+            backdrop-filter: blur(4px);
+        }
+        .avatar-lightbox.open { display: flex; }
+        .avatar-lightbox .zoom-ring {
+            width: 560px;
+            height: 560px;
+            max-width: 82vw;
+            max-height: 82vw;
+            border-radius: 50%;
+            background: conic-gradient(from 200deg, #00ffaa, #0096ff, transparent 60%);
+            padding: 6px;
+            box-shadow: 0 0 60px rgba(0, 255, 170, 0.25);
+        }
+        .avatar-lightbox .zoom-ring img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #0a0a1a;
+            background: #0a0a1a;
+        }
+        .avatar-lightbox .lb-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 170, 0.4);
+            background: #0a0a1a;
+            color: #00ffaa;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .avatar-lightbox .lb-close:hover {
+            background: #00ffaa;
+            color: #0a0a1a;
+        }
+        .avatar-lightbox .lb-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(0, 255, 170, 0.5);
+            text-transform: uppercase;
+        }
+
         /* Responsive */
         @media (max-width: 600px) {
             .ring, .ring2 {
@@ -383,6 +480,9 @@
     <!-- Main content -->
     <div class="container">
         <div class="brackets">&lt; / &gt;</div>
+        <div class="avatar-wrap">
+            <div class="avatar-ring" id="avatarRingIndex"><img src="foto.png" alt="Foto de Christiano Cássio Miranda"></div>
+        </div>
         <h1 class="name">
             <span class="first-name">Christiano Cássio</span><br>
             <span class="last-name">Miranda</span>
@@ -392,6 +492,13 @@
             Profissional de Ti, Programador e Analista de Dados<span class="typing-cursor"></span>
         </p>
         <a href="portfolio.html" class="enter-btn">Entrar</a>
+    </div>
+
+    <!-- Lightbox de zoom da foto -->
+    <div class="avatar-lightbox" id="avatarLightboxIndex">
+        <button class="lb-close" id="avatarLbCloseIndex" title="Fechar" aria-label="Fechar">&times;</button>
+        <div class="zoom-ring"><img src="foto.png" alt="Foto de Christiano Cássio Miranda em tamanho ampliado"></div>
+        <div class="lb-hint">clique fora ou pressione ESC para fechar</div>
     </div>
 
     <!-- Status bar -->
@@ -413,6 +520,33 @@
                 container.appendChild(p);
             }
         })();
+    </script>
+
+    <!-- Foto: clique para pausar o giro / duplo clique para ampliar 4x -->
+    <script>
+    (function(){
+        var ring = document.getElementById('avatarRingIndex');
+        var lightbox = document.getElementById('avatarLightboxIndex');
+        var closeBtn = document.getElementById('avatarLbCloseIndex');
+        if(!ring || !lightbox) return;
+
+        ring.addEventListener('click', function(){
+            ring.classList.toggle('paused');
+        });
+
+        ring.addEventListener('dblclick', function(){
+            lightbox.classList.add('open');
+        });
+
+        function closeLightbox(){ lightbox.classList.remove('open'); }
+        if(closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e){
+            if(e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function(e){
+            if(e.key === 'Escape') closeLightbox();
+        });
+    })();
     </script>
 </body>
 </html>

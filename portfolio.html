@@ -93,12 +93,45 @@
     background:conic-gradient(from 200deg, var(--green), var(--blue), transparent 60%);
     padding:3px;
     animation:spin 10s linear infinite;
+    cursor:pointer;
   }
+  .avatar-ring.paused{ animation:none; transform:rotate(0deg); }
   @media (prefers-reduced-motion: reduce){ .avatar-ring{animation:none;} }
   @keyframes spin{ to{ transform:rotate(360deg); } }
   .avatar-ring img{
     display:block; width:100%; height:100%; border-radius:50%;
     object-fit:cover; border:3px solid var(--bg); background:var(--bg-panel);
+  }
+
+  /* ---------- avatar zoom lightbox ---------- */
+  .avatar-lightbox{
+    position:fixed; inset:0; z-index:200; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(6,10,16,.92); backdrop-filter:blur(4px);
+  }
+  .avatar-lightbox.open{ display:flex; }
+  .avatar-lightbox .zoom-ring{
+    width:528px; height:528px; max-width:82vw; max-height:82vw;
+    border-radius:50%;
+    background:conic-gradient(from 200deg, var(--green), var(--blue), transparent 60%);
+    padding:6px;
+    box-shadow:0 0 60px rgba(56,255,176,.25);
+  }
+  .avatar-lightbox .zoom-ring img{
+    display:block; width:100%; height:100%; border-radius:50%;
+    object-fit:cover; border:5px solid var(--bg); background:var(--bg-panel);
+  }
+  .avatar-lightbox .lb-close{
+    position:absolute; top:24px; right:28px;
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line-strong); background:var(--bg-panel);
+    color:var(--green); font-size:20px; line-height:1; cursor:pointer;
+  }
+  .avatar-lightbox .lb-close:hover{ background:var(--green); color:var(--bg); }
+  .avatar-lightbox .lb-hint{
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.2em;
+    color:var(--text-faint); text-transform:uppercase;
   }
   h1.name{
     font-family:'Space Grotesk',sans-serif; font-weight:700;
@@ -244,7 +277,7 @@
 
   <div class="hero">
     <div class="eyebrow">// curriculum vitae</div>
-    <div class="avatar-ring"><img src="foto.png" alt="Foto de Christiano Cássio Miranda"></div>
+    <div class="avatar-ring" id="avatarRing"><img src="foto.png" alt="Foto de Christiano Cássio Miranda"></div>
     <h1 class="name">Christiano Cássio <span>Miranda</span></h1>
     <div class="role">Gestor de TI e Sistemas | Automação | Banco de Dados</div>
     <div class="quick-contacts">
@@ -253,6 +286,12 @@
       <span class="chip"><strong>Base</strong> · Belo Horizonte / João Monlevade, MG</span>
       <span class="chip"><strong>LinkedIn</strong> · <a href="https://www.linkedin.com/in/christiano-c%C3%A1ssio-miranda-09917060" target="_blank" rel="noopener">/in/christiano-cássio-miranda</a></span>
     </div>
+  </div>
+
+  <div class="avatar-lightbox" id="avatarLightbox">
+    <button class="lb-close" id="avatarLbClose" title="Fechar" aria-label="Fechar">&times;</button>
+    <div class="zoom-ring"><img src="foto.png" alt="Foto de Christiano Cássio Miranda em tamanho ampliado"></div>
+    <div class="lb-hint">clique fora ou pressione ESC para fechar</div>
   </div>
 
   <!-- PERFIL -->
@@ -522,6 +561,33 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-2WZ06X95Q4');
+</script>
+
+<!-- Foto: clique para pausar o giro / duplo clique para ampliar 4x -->
+<script>
+(function(){
+  var ring = document.getElementById('avatarRing');
+  var lightbox = document.getElementById('avatarLightbox');
+  var closeBtn = document.getElementById('avatarLbClose');
+  if(!ring || !lightbox) return;
+
+  ring.addEventListener('click', function(){
+    ring.classList.toggle('paused');
+  });
+
+  ring.addEventListener('dblclick', function(){
+    lightbox.classList.add('open');
+  });
+
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  if(closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){
+    if(e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeLightbox();
+  });
+})();
 </script>
 
 </body>
