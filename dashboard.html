@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard da Carreira — Christiano Cássio Miranda</title>
+<meta name="description" content="Dashboard da carreira de Christiano Cássio Miranda: anos por área, empregos de 1992 a 2026, projetos por ano, horas de capacitação e o Painel Gerencial em números.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17;--surface:#141b2b;--line:#222c40;--grid:#1d2638;
+  --text:#e6ebf3;--muted:#9aa6ba;--accent:#2fd4a3;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#9887ef;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-family:"Space Grotesk",sans-serif;font-size:24px}
+header h1 span{color:var(--accent)}
+header .sub{color:var(--muted);font-size:14px}
+header nav{margin-left:auto;display:flex;gap:8px}
+header nav a{font-size:14px;border:1px solid var(--line);padding:7px 12px;border-radius:10px;color:var(--text);text-decoration:none;background:var(--surface)}
+header nav a:hover{border-color:var(--accent)}
+main{padding:28px 0 60px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-size:32px;color:var(--text);line-height:1.1}
+.tile span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative}
+.card.full{grid-column:1/-1}
+.card h2{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.card .lead{color:var(--muted);font-size:14px;margin:2px 0 12px}
+.card .tog{position:absolute;right:16px;top:16px;font:500 12px Inter,sans-serif;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer}
+.card .tog:hover{color:var(--text);border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Inter,sans-serif;fill:var(--muted);font-size:12px}
+svg .val{fill:var(--text);font-weight:600}
+svg .lab{fill:var(--text)}
+.hit{fill:transparent;cursor:pointer}
+.tbl{display:none;overflow-x:auto}
+.card.show-table .tbl{display:block}
+.card.show-table svg,.card.show-table .legend{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px dashed var(--line);padding:6px 8px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;background:#0f1522;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .12s;z-index:50;max-width:280px}
+.tip b{display:block;font-family:"Space Grotesk",sans-serif}
+.tip span{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;border-top:1px solid var(--line)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Dashboard da <span>Carreira</span></h1>
+    <span class="sub">Christiano Cássio Miranda · 1992 – 2026</span>
+    <nav>
+      <a href="linha-do-tempo.html">Linha do tempo</a>
+      <a href="index.html">← Portfólio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="tiles" aria-label="Números-chave">
+    <div class="tile"><b>34</b><span>anos de carreira (1992–2026)</span></div>
+    <div class="tile"><b>40</b><span>CNPJs e 800 usuários no Grupo Caxuxa</span></div>
+    <div class="tile"><b>22</b><span>projetos entregues (15 na Caxuxa)</span></div>
+    <div class="tile"><b>307h</b><span>em 181 cursos (2025–2026)</span></div>
+    <div class="tile"><b>1.741</b><span>tabelas do AutoSystem no Painel Gerencial</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="card full" id="c-gantt">
+      <h2>Carreira ano a ano</h2>
+      <p class="lead">Cada barra é um emprego ou fase, colorida pela área de atuação.</p>
+      <button class="tog">Ver tabela</button>
+      <div class="legend" id="lg-gantt"></div>
+      <div id="gantt"></div>
+      <div class="tbl" id="t-gantt"></div>
+    </section>
+
+    <section class="card" id="c-areas">
+      <h2>Anos por área</h2>
+      <p class="lead">Automação comercial é a base: quase 15 anos entre postos e varejo.</p>
+      <button class="tog">Ver tabela</button>
+      <div id="areas"></div>
+      <div class="tbl" id="t-areas"></div>
+    </section>
+
+    <section class="card" id="c-proj">
+      <h2>Projetos iniciados por ano</h2>
+      <p class="lead">2019 e 2020 concentram a integração da Caxuxa; 2026 traz as plataformas próprias.</p>
+      <button class="tog">Ver tabela</button>
+      <div class="legend" id="lg-proj"></div>
+      <div id="proj"></div>
+      <div class="tbl" id="t-proj"></div>
+    </section>
+
+    <section class="card" id="c-cursos">
+      <h2>Horas de capacitação por instituição</h2>
+      <p class="lead">307h concluídas em 2025–2026, lideradas por DIO e Linx Academy.</p>
+      <button class="tog">Ver tabela</button>
+      <div id="cursos"></div>
+      <div class="tbl" id="t-cursos"></div>
+      <p class="note">AWS: só as horas concluídas até o fechamento do anexo; o Cloud Practitioner Essentials (12h45) foi concluído depois.</p>
+    </section>
+
+    <section class="card" id="c-painel">
+      <h2>Painel Gerencial Caxuxa em números</h2>
+      <p class="lead">O sistema em Access ligado ao Linx AutoSystem via ODBC (2018–2023).</p>
+      <button class="tog">Ver tabela</button>
+      <div id="painel"></div>
+      <div class="tbl" id="t-painel"></div>
+    </section>
+  </div>
+</main>
+
+<footer>Desenvolvimento próprio · CCM Informática e Consultoria · <a href="index.html">ccminforportifolio.netlify.app</a></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+const AREAS=[
+  {k:'auto',n:'Automação comercial',c:'var(--s1)'},
+  {k:'gest',n:'Gestão de TI',c:'var(--s2)'},
+  {k:'sup',n:'Suporte e infraestrutura',c:'var(--s3)'},
+  {k:'dev',n:'Desenvolvimento',c:'var(--s4)'},
+  {k:'adm',n:'Administração',c:'var(--s5)'},
+  {k:'ind',n:'Indústria e formação',c:'var(--s6)'}
+];
+const A=Object.fromEntries(AREAS.map(a=>[a.k,a]));
+// [rótulo, organização, início (ano decimal), fim, área]
+const JOBS=[
+  ['Menor Aprendiz','ArcelorMittal (Belgo Mineira)',1992.75,1993.75,'ind'],
+  ['Técnico de microinformática e programador','Setem Serviços Técnicos',1993.92,1999.17,'dev'],
+  ['Técnico de comunicação de dados','Informinas Informática',1999.83,2002.75,'auto'],
+  ['Consultor de TI e automação (negócio próprio)','CCM Informática · ES',2002.75,2009.67,'auto'],
+  ['Inspetor de qualidade e gestor administrativo','Construtora Amarq',2009.0,2010.25,'adm'],
+  ['Auxiliar de escritório e gestor geral','Contatos Construções',2012.25,2012.83,'adm'],
+  ['Gerente comercial e técnico de suporte','Informinas Informática',2013.58,2018.5,'auto'],
+  ['Gestor de Sistemas e TI','Grupo Caxuxa',2018.5,2024.0,'gest'],
+  ['Técnico de implantação e suporte','Positivo · Algar Tech · Arklok',2024.0,2024.83,'sup'],
+  ['Gerente geral','Posto Vargem Linda',2024.83,2025.17,'adm'],
+  ['Assistente de suporte e gestor de TI','Bemisa Mineração',2025.5,2026.58,'sup'],
+  ['Analista de Sistemas Jr','RAC Veículos',2026.67,2026.83,'dev'],
+  ['Analista de Suporte de TI N2/N3','Voke · Pague Menos',2026.83,2026.99,'sup']
+];
+const fmt=y=>{const yy=Math.floor(y),m=Math.round((y-yy)*12);const M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];return (M[Math.min(m,11)])+'/'+yy};
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-300);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function bindTip(el,html){el.addEventListener('mousemove',e=>showTip(e,html));el.addEventListener('mouseleave',hideTip);el.addEventListener('focus',e=>{const r=el.getBoundingClientRect();showTip({clientX:r.right,clientY:r.top},html)});el.addEventListener('blur',hideTip)}
+const NS='http://www.w3.org/2000/svg';
+function svg(w,h){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('role','img');return s}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,t,a={}){const e=el('text',Object.assign({x,y},a),p);e.textContent=t;return e}
+function legend(id,items){document.getElementById(id).innerHTML=items.map(i=>`<span><i style="background:${i.c}"></i>${i.n}</span>`).join('')}
+function table(id,head,rows){document.getElementById(id).innerHTML=`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${typeof c==='number'?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+// rounded-end bar path (4px radius at the data end only)
+function hbar(x,y,w,h,r=4){r=Math.min(r,w/2,h/2);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`}
+function vbar(x,y,w,h,r=4){r=Math.min(r,w/2,h/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+
+/* 1. GANTT */
+(function(){
+  const W=1100,L=300,R=20,rowH=26,top=10,H=top+JOBS.length*rowH+30,x0=1992,x1=2027;
+  const X=y=>L+(y-x0)/(x1-x0)*(W-L-R);
+  const s=svg(W,H);
+  for(let y=1992;y<=2027;y+=5){const gx=X(y);el('line',{x1:gx,x2:gx,y1:top,y2:H-24,stroke:'var(--grid)'},s);txt(s,gx,H-8,y,{'text-anchor':'middle'})}
+  JOBS.forEach((j,i)=>{
+    const y=top+i*rowH, a=A[j[4]];
+    txt(s,L-10,y+rowH/2+4,j[0].length>40?j[0].slice(0,38)+'…':j[0],{'text-anchor':'end',class:'lab'});
+    const bw=Math.max(X(j[3])-X(j[2]),5);
+    el('rect',{x:X(j[2]),y:y+5,width:bw,height:rowH-10,rx:4,fill:a.c},s);
+    const hit=el('rect',{x:L,y,width:W-L-R,height:rowH,class:'hit',tabindex:0},s);
+    bindTip(hit,`<b>${j[0]}</b>${j[1]}<br><span>${fmt(j[2])} – ${j[3]>=2026.98?'atual':fmt(j[3])} · ${a.n}</span>`);
+  });
+  document.getElementById('gantt').appendChild(s);
+  legend('lg-gantt',AREAS);
+  table('t-gantt',['Cargo','Organização','Período','Área'],JOBS.map(j=>[j[0],j[1],`${fmt(j[2])} – ${j[3]>=2026.98?'atual':fmt(j[3])}`,A[j[4]].n]));
+})();
+
+/* 2. ANOS POR ÁREA (derivado do Gantt) */
+(function(){
+  const tot={};JOBS.forEach(j=>tot[j[4]]=(tot[j[4]]||0)+(j[3]-j[2]));
+  const rows=AREAS.map(a=>({...a,v:tot[a.k]||0})).sort((p,q)=>q.v-p.v);
+  const W=520,L=170,R=50,bh=22,gap=12,H=rows.length*(bh+gap)+4,max=Math.ceil(rows[0].v);
+  const X=v=>L+v/max*(W-L-R);
+  const s=svg(W,H);
+  rows.forEach((r,i)=>{const y=i*(bh+gap);
+    txt(s,L-10,y+bh/2+4,r.n,{'text-anchor':'end',class:'lab'});
+    el('path',{d:hbar(L,y,X(r.v)-L,bh),fill:r.c},s);
+    txt(s,X(r.v)+6,y+bh/2+4,r.v.toFixed(1).replace('.',',')+' anos',{class:'val'});
+    const hit=el('rect',{x:0,y:y-gap/2,width:W,height:bh+gap,class:'hit',tabindex:0},s);
+    bindTip(hit,`<b>${r.n}</b>${r.v.toFixed(1).replace('.',',')} anos somados`);
+  });
+  document.getElementById('areas').appendChild(s);
+  table('t-areas',['Área','Anos'],rows.map(r=>[r.n,+r.v.toFixed(1)]));
+})();
+
+/* 3. PROJETOS POR ANO (empilhado) */
+(function(){
+  const S=[{k:'cax',n:'Grupo Caxuxa',c:'var(--s2)'},{k:'pro',n:'Próprios e outros',c:'var(--s4)'}];
+  const D=[{y:2018,cax:2,pro:0},{y:2019,cax:6,pro:0},{y:2020,cax:7,pro:0},{y:2021,cax:0,pro:0},{y:2022,cax:0,pro:0},{y:2023,cax:0,pro:0},{y:2024,cax:0,pro:0},{y:2025,cax:0,pro:0},{y:2026,cax:0,pro:7}];
+  const W=520,H=250,L=30,B=26,T=14,max=8,bw=34;
+  const step=(W-L-10)/D.length, Y=v=>H-B-(v/max)*(H-B-T);
+  const s=svg(W,H);
+  for(let v=0;v<=max;v+=2){el('line',{x1:L,x2:W-6,y1:Y(v),y2:Y(v),stroke:'var(--grid)'},s);txt(s,L-6,Y(v)+4,v,{'text-anchor':'end'})}
+  D.forEach((d,i)=>{const cx=L+step*i+step/2,x=cx-bw/2;let acc=0;
+    const parts=S.filter(se=>d[se.k]>0);
+    parts.forEach((se,pi)=>{const v=d[se.k],y1=Y(acc+v),y0=Y(acc);const h=y0-y1-(pi<parts.length-1?2:0);
+      const isTop=pi===parts.length-1;
+      el('path',{d:isTop?vbar(x,y1,bw,h):`M${x},${y1}h${bw}v${h}h${-bw}Z`,fill:se.c},s);acc+=v});
+    const tot=d.cax+d.pro; if(tot) txt(s,cx,Y(tot)-6,tot,{'text-anchor':'middle',class:'val'});
+    txt(s,cx,H-8,d.y,{'text-anchor':'middle'});
+    const hit=el('rect',{x:cx-step/2,y:T,width:step,height:H-B-T,class:'hit',tabindex:0},s);
+    bindTip(hit,`<b>${d.y}</b>Grupo Caxuxa: ${d.cax}<br>Próprios e outros: ${d.pro}`);
+  });
+  document.getElementById('proj').appendChild(s);
+  legend('lg-proj',S);
+  table('t-proj',['Ano','Grupo Caxuxa','Próprios e outros','Total'],D.filter(d=>d.cax+d.pro).map(d=>[d.y,d.cax,d.pro,d.cax+d.pro]));
+})();
+
+/* 4 e 5. BARRAS HORIZONTAIS SIMPLES */
+function simpleBars(id,tid,rows,unit,head){
+  const W=520,L=170,R=70,bh=22,gap=12,H=rows.length*(bh+gap)+4,max=Math.max(...rows.map(r=>r.v));
+  const X=v=>L+v/max*(W-L-R);const s=svg(W,H);
+  rows.forEach((r,i)=>{const y=i*(bh+gap);
+    txt(s,L-10,y+bh/2+4,r.n,{'text-anchor':'end',class:'lab'});
+    el('path',{d:hbar(L,y,Math.max(X(r.v)-L,3),bh),fill:'var(--s1)'},s);
+    txt(s,Math.max(X(r.v),L+3)+6,y+bh/2+4,r.v.toLocaleString('pt-BR')+unit,{class:'val'});
+    const hit=el('rect',{x:0,y:y-gap/2,width:W,height:bh+gap,class:'hit',tabindex:0},s);
+    bindTip(hit,`<b>${r.n}</b>${r.v.toLocaleString('pt-BR')}${unit}${r.d?'<br><span>'+r.d+'</span>':''}`);
+  });
+  document.getElementById(id).appendChild(s);
+  table(tid,head,rows.map(r=>[r.n,r.v]));
+}
+simpleBars('cursos','t-cursos',[
+  {n:'DIO / Santander',v:117,d:'88 certificados: IA, N8N, Neo4j, Kafka, Fabric'},
+  {n:'Linx Academy',v:92,d:'84 cursos: AutoSystem, Farma Big, Empório Pró'},
+  {n:'Bemisa',v:56,d:'NR-22 CIPAMIN, NR-35, Direção Defensiva'},
+  {n:'Anhanguera',v:40,d:'Acelere sua Carreira – ADS'},
+  {n:'AWS Skill Builder',v:2,d:'Simulados e preparatórios concluídos'}
+],'h',['Instituição','Horas']);
+simpleBars('painel','t-painel',[
+  {n:'Consultas',v:3689},
+  {n:'Tabelas ODBC (AutoSystem)',v:1741},
+  {n:'Relatórios',v:376},
+  {n:'Formulários (telas)',v:174},
+  {n:'Tabelas locais',v:136}
+],'',['Objeto','Quantidade']);
+
+document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.card');c.classList.toggle('show-table');b.textContent=c.classList.contains('show-table')?'Ver gráfico':'Ver tabela'}));
+</script>
+</body>
+</html>
