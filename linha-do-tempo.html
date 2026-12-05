@@ -41,6 +41,15 @@ header .back:hover{border-color:var(--accent)}
 #scroller::-webkit-scrollbar-track{background:var(--bg2)}
 #scroller::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px;border:3px solid var(--bg2)}
 #track{position:relative;height:100%;min-height:520px}
+.phase{position:absolute;top:0;bottom:0;z-index:0;background:rgba(255,160,90,var(--a));border-left:1px dashed rgba(255,170,110,.22);pointer-events:none}
+.phase .ph{position:sticky;left:14px;display:inline-block;margin:14px 0 0 14px;max-width:calc(100% - 24px);font:600 12px "JetBrains Mono",monospace;color:#ffb37a;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase .ph small{display:block;font:500 12px Inter,sans-serif;color:rgba(255,200,160,.7);letter-spacing:0;margin-top:3px}
+.phase.now{box-shadow:inset 0 0 0 1px rgba(255,170,110,.25)}
+.phase.future{background:repeating-linear-gradient(135deg,rgba(255,160,90,var(--a)) 0 14px,rgba(255,160,90,calc(var(--a)*.45)) 14px 28px)}
+.goal{position:absolute;bottom:calc(50% + 20px);transform:translateX(-50%);z-index:3;text-align:center;width:220px}
+.goal .flag{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,170,110,.6))}
+.goal b{display:block;font:700 18px "Space Grotesk",sans-serif;color:#ffb37a;margin-top:6px}
+.goal span{font-size:12px;color:var(--muted)}
 .axis{position:absolute;left:0;right:0;top:50%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink),var(--accent));opacity:.55}
 .yr{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:2}
 .yr .dot{width:10px;height:10px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);margin:0 auto}
@@ -90,7 +99,7 @@ header .back:hover{border-color:var(--accent)}
 <div class="bg"></div>
 <header>
   <div class="ttl"><h1>Linha do <span>Tempo</span></h1><span class="sub">Christiano Cássio Miranda · de 1975 até hoje</span></div>
-  <div class="now" aria-live="polite"><small>Você está em</small><b id="curYear">1975</b></div>
+  <div class="now" aria-live="polite"><small>Você está em</small><b id="curYear">1975</b><small id="age" style="margin-top:4px;letter-spacing:.04em">recém-nascido</small></div>
   <div class="links"><a class="back" href="dashboard.html">Dashboard</a><a class="back" href="index.html">← Portfólio</a></div>
 </header>
 <div class="bar2">
@@ -155,7 +164,7 @@ const EVENTS=[
  {y:2026,d:'Dez/2026',t:'Alterdata BI e 181 cursos',o:'Plataforma própria · capacitação',p:'BI para contabilidade em desenvolvimento e ≈307h de cursos em 2025–2026: Linx, AWS, IA, N8N, Neo4j.',c:'own',i:'✨'},
  {y:2027,d:'2027',t:'Formatura em ADS',o:'Anhanguera · previsão',p:'Próximo marco: conclusão da graduação.',c:'study',i:'🎯'}
 ];
-const START=1975, END=2027, STEP=170, PAD=420, GAP=60;
+const START=1975, END=2075, NOW=2026, STEP=170, PAD=420, GAP=60;
 const track=document.getElementById('track'), sc=document.getElementById('scroller');
 let Z=.75; try{const s=parseFloat(localStorage.getItem('tlZoom'));if(s>=.5&&s<=1.2)Z=s}catch(e){}
 track.style.zoom=Z;
@@ -165,12 +174,16 @@ EVENTS.forEach((e,i)=>{ if(prevY!==null){ x+=STEP + (e.y!==prevY? Math.min(e.y-p
 const anchor={}; EVENTS.forEach((e,i)=>{ if(!(e.y in anchor)) anchor[e.y]=evX[i]; });
 const ys=Object.keys(anchor).map(Number).sort((a,b)=>a-b);
 function X(y){ if(y in anchor) return anchor[y]; let lo=ys.filter(v=>v<y).pop(), hi=ys.find(v=>v>y); if(lo===undefined) return anchor[hi]-(hi-y)*GAP; if(hi===undefined) return anchor[lo]+(y-lo)*GAP; return anchor[lo]+(anchor[hi]-anchor[lo])*(y-lo)/(hi-lo); }
-const width=evX[evX.length-1]+PAD+340; track.style.width=width+'px';
+const width=X(END)+PAD+360; track.style.width=width+'px';
+const PHASES=[[0,18,'Infância e adolescência','escola, SENAI e primeiro emprego'],[18,30,'Juventude','formação técnica e início da carreira em TI'],[30,40,'Fase dos 30','negócio próprio e gestão'],[40,50,'Fase dos 40','gestão de TI e projetos'],[50,60,'Fase atual','dados, BI, IA e graduação em ADS'],[60,80,'Maturidade','experiência e legado'],[80,100,'Velhice','meta de vida: 100 anos']];
+PHASES.forEach(([a,b,t,s],i)=>{const y0=START+a,y1=START+b,l=X(y0),w=X(y1)-l,now=NOW>=y0&&NOW<y1,fut=y0>NOW;
+  track.insertAdjacentHTML('beforeend',`<div class="phase${now?' now':''}${fut?' future':''}" style="left:${l}px;width:${w}px;--a:${(i%2?.11:.065)+(now?.04:0)}"><div class="ph">${a}–${b} anos · ${t}${now?' 📍':''}<small>${s}</small></div></div>`)});
+track.insertAdjacentHTML('beforeend',`<div class="goal" style="left:${X(START+100)}px"><div class="flag">🎯</div><b>100 anos</b><span>${START+100} · meta de vida</span></div>`);
 track.insertAdjacentHTML('beforeend',`<div class="start" style="left:60px"><h2>Uma vida em <span>tecnologia</span></h2><p>De João Monlevade para mais de 30 anos entre siderurgia, automação comercial, sistemas, infraestrutura, dados e IA.</p></div>`);
-track.insertAdjacentHTML('beforeend',`<div class="end" style="left:${evX[evX.length-1]+200}px"><h2>E a história <span>continua</span>.</h2><p><a href="index.html#contato">Vamos conversar →</a></p></div>`);
+track.insertAdjacentHTML('beforeend',`<div class="end" style="left:${X(END)+150}px"><h2>E a história <span>continua</span>.</h2><p><a href="index.html#contato">Vamos conversar →</a></p></div>`);
 const bigYears=new Set(EVENTS.map(e=>e.y));
 for(let y=START;y<=END;y++){
-  track.insertAdjacentHTML('beforeend',`<div class="yr ${bigYears.has(y)?'big':''}" style="left:${X(y)}px" data-y="${y}"><div class="dot"></div><div class="lbl">${bigYears.has(y)?y:''}</div></div>`);
+  track.insertAdjacentHTML('beforeend',`<div class="yr ${bigYears.has(y)?'big':''}" style="left:${X(y)}px" data-y="${y}"><div class="dot"></div><div class="lbl">${bigYears.has(y)||(y>NOW&&y%10===5&&y<END)?y:''}</div></div>`);
 }
 EVENTS.forEach((e,idx)=>{
   const up=idx%2===0;
@@ -182,6 +195,7 @@ const yrs=document.getElementById('years');
 const yearsSorted=[...bigYears].map(Number).sort((a,b)=>a-b);
 const DEC=[1970,1980,1990,2000,2010,2020].filter(d=>yearsSorted.some(y=>y>=d&&y<d+10));
 DEC.forEach(d=>{const first=yearsSorted.find(y=>y>=d);const b=document.createElement('button');b.textContent=d===1970?'1975':'Anos '+(d<2000?String(d).slice(2):d);b.title='Ir para '+first;b.onclick=()=>{stopPlay();scrollToYear(first)};b.dataset.d=d;yrs.appendChild(b)});
+{const b=document.createElement('button');b.textContent='Até os 100 🎯';b.title='Fases futuras e meta de vida';b.onclick=()=>{stopPlay();scrollToYear(START+60)};b.dataset.d='F';yrs.appendChild(b)}
 function scrollToYear(y){sc.scrollTo({left:X(y)*Z-sc.clientWidth*0.32,behavior:'smooth'})}
 function setZoom(dz){const y=+cur.textContent;Z=Math.round(Math.min(1.2,Math.max(.5,Z+dz))*100)/100;track.style.zoom=Z;document.getElementById('zv').textContent=Math.round(Z*100)+'%';try{localStorage.setItem('tlZoom',Z)}catch(e){}sc.scrollLeft=X(y)*Z-sc.clientWidth*0.32;upd()}
 // reveal animation
@@ -195,8 +209,8 @@ function upd(){
   const center=(sc.scrollLeft+sc.clientWidth*0.32)/Z;
   let y=START; for(let k=START;k<=END;k++){ if(X(k)<=center) y=k; }
   if(sc.scrollLeft<20) y=START;
-  cur.textContent=y;
-  const d=Math.floor(y/10)*10; yrs.querySelectorAll('button').forEach(b=>{const on=+b.dataset.d===d; if(on&&!b.classList.contains('on')) b.scrollIntoView({block:'nearest',inline:'nearest'}); b.classList.toggle('on',on)});
+  cur.textContent=y; const ag=y-START; document.getElementById('age').textContent=ag===0?'nascimento':ag+' anos'+(y>NOW?' · futuro':'');
+  const d=Math.floor(y/10)*10; yrs.querySelectorAll('button').forEach(b=>{const on=b.dataset.d==='F'?y>NOW:(y<=NOW&&+b.dataset.d===d); if(on&&!b.classList.contains('on')) b.scrollIntoView({block:'nearest',inline:'nearest'}); b.classList.toggle('on',on)});
 }
 sc.addEventListener('scroll',upd,{passive:true});
 // wheel -> horizontal
