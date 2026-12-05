@@ -35,6 +35,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .menu{display:flex;gap:22px;font-size:14px}
 .menu a{color:var(--muted)}
 .menu a:hover{color:var(--text);text-decoration:none}
+.menu a.nav-tl{color:var(--accent);font-weight:600}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}
 
 /* HERO */
@@ -97,6 +98,15 @@ section{padding:64px 0;border-bottom:1px solid var(--line)}
 .proj .chips{margin-top:auto}
 .proj .links{margin-top:12px;font-size:14px}
 
+
+.caxuxa-block{margin-top:40px;padding-top:28px;border-top:1px dashed var(--line)}
+.cax-h{font-size:22px}.cax-h span{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);margin-left:8px;font-weight:400}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px}
+.mod h4{font-family:"Space Grotesk",sans-serif;font-size:16px;margin:6px 0}
+.mod p{font-size:14px;color:var(--muted)}
+.mod-tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:.5px}
+
 /* TIMELINE */
 .timeline{position:relative;padding-left:28px}
 .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -123,7 +133,39 @@ details.older[open] summary::before{content:"− "}
 .box li:last-child{border-bottom:none}
 .box li small{display:block;color:var(--muted);font-size:13px}
 
+
+/* CERTS */
+.cert-h{font-size:20px;margin:6px 0 14px}.cert-h span{font-size:14px;color:var(--muted);font-family:Inter,sans-serif;font-weight:400;margin-left:8px}
+.certs{display:flex;flex-direction:column;gap:12px}
+details.cert{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+details.cert summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 20px;align-items:center}
+details.cert summary::-webkit-details-marker{display:none}
+details.cert summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:700}
+details.cert[open] summary::after{content:"−"}
+.ct-t{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px}
+.ct-m{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);white-space:nowrap}
+.cert-body{padding:0 20px 18px;font-size:15px;color:var(--text)}
+.cert-body p{margin:10px 0}.cert-body .muted{color:var(--muted);font-size:14px}
+.tblwrap{overflow-x:auto;margin:10px 0}
+table.ct{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+table.ct th{text-align:left;color:var(--accent);font-weight:600;border-bottom:1px solid var(--line);padding:8px}
+table.ct td{border-bottom:1px dashed var(--line);padding:8px;color:var(--text)}
+ul.skl{padding-left:18px;margin:10px 0}ul.skl li{margin-bottom:6px}
+@media (max-width:860px){.ct-m{white-space:normal;text-align:right}}
+
 /* CONTACT */
+.ccard{position:relative;padding-left:64px!important}
+.ccard .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(47,212,163,.1);color:var(--accent);font-weight:700;font-size:15px}
+.dev{display:flex;gap:20px;align-items:center;margin-top:24px;background:linear-gradient(135deg,rgba(47,212,163,.08),rgba(76,157,255,.06));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.dev h3{font-size:20px;margin:2px 0 6px}.dev p{color:var(--muted);font-size:15px}
+.dev .label{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent)}
+.dev-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:120;padding:20px}
+.modal.on{display:flex}
+.modal-box{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:560px;width:100%}
+.modal-x{position:absolute;right:14px;top:10px;background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer}
+@media (max-width:860px){.dev{flex-direction:column;align-items:flex-start}}
+
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .contact a.box{color:var(--text);display:block}
 .contact a.box:hover{border-color:var(--accent);text-decoration:none}
@@ -151,7 +193,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
   section,.hero{border:none;padding:16px 0}
   .stat,.skill,.proj,.box{background:#fff;border-color:#ccc}
   .proj p,.job .co,.stat span,.box li small{color:#333}
-  details.older>*{display:block}
+  details.older>*,details.cert>*{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -170,6 +212,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
     <a class="brand" href="#topo">ccm<b>.</b>informática<b>/</b>christiano</a>
     <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.menu').classList.toggle('open')">Menu</button>
     <div class="menu">
+      <a href="linha-do-tempo.html" target="_blank" rel="noopener" class="nav-tl">Linha do Tempo ↗</a>
       <a href="#sobre">Sobre</a>
       <a href="#competencias">Competências</a>
       <a href="#projetos">Projetos</a>
@@ -191,6 +234,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
       <div class="cta">
         <a class="btn primary" href="evidencias/Curriculo_Christiano_Ti2026.pdf" target="_blank" rel="noopener">Baixar currículo (PDF)</a>
         <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn" href="linha-do-tempo.html" target="_blank" rel="noopener">Linha do tempo ↗</a>
         <a class="btn" href="https://www.linkedin.com/in/chriscassiomiranda/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/christianocassio" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -240,6 +284,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
       <button data-f="bi">BI e Dados</button>
       <button data-f="integ">Integração e Automação</button>
       <button data-f="web">Web</button>
+      <button data-f="caxuxa">Grupo Caxuxa</button>
     </div>
     <div class="projects">
 
@@ -323,7 +368,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
         <div class="chips"><span class="chip">Linx Farma BIG</span><span class="chip">MariaDB</span><span class="chip">SQL</span><span class="chip">PowerShell</span></div>
       </article>
 
-      <article class="proj" data-cat="dev bi integ">
+      <article class="proj" data-cat="dev bi integ caxuxa">
         <div class="meta"><span>2018 – 2023</span><span class="status">● entregue</span></div>
         <h3>Painel Gerencial Caxuxa</h3>
         <div class="where">Sistema de gestão em Microsoft Access · Grupo Caxuxa</div>
@@ -338,7 +383,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
         <div class="chips"><span class="chip">Microsoft Access</span><span class="chip">VBA</span><span class="chip">SQL</span><span class="chip">ODBC</span><span class="chip">PostgreSQL</span></div>
       </article>
 
-      <article class="proj" data-cat="integ">
+      <article class="proj" data-cat="integ caxuxa">
         <div class="meta"><span>2018 – 2023</span><span class="status">● em operação</span></div>
         <h3>Faturamento Automático</h3>
         <div class="where">Grupo Caxuxa · com MGS (Neutron)</div>
@@ -347,7 +392,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
         <div class="chips"><span class="chip">Linx AutoSystem</span><span class="chip">ODBC</span><span class="chip">NF-e</span><span class="chip">Gestão de projeto</span></div>
       </article>
 
-      <article class="proj" data-cat="integ">
+      <article class="proj" data-cat="integ caxuxa">
         <div class="meta"><span>2018 – 2023</span><span class="status">● entregue</span></div>
         <h3>Projetos de Integração</h3>
         <div class="where">Grupo Caxuxa · 15 projetos</div>
@@ -355,7 +400,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
           <li>D-TEF, POS e PDV móvel de pista em todos os postos e restaurantes</li>
           <li>Conciliação automática de cartões (todas as bandeiras) e de extratos, com capital bancário Nexxera</li>
           <li>NFC-e nos restaurantes, app de fidelidade, PAGFOR e LMC automático com medidores de tanque</li>
-          <li>Painel Gerencial em tempo real no PostgreSQL</li>
+          <li>Painel Gerencial em Access, ligado ao AutoSystem via ODBC</li>
         </ul>
         <div class="chips"><span class="chip">Linx</span><span class="chip">Nexxera</span><span class="chip">GetNet</span><span class="chip">PostgreSQL</span></div>
       </article>
@@ -385,6 +430,11 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
       </article>
 
     </div>
+    <div class="caxuxa-block" data-cat="caxuxa">
+      <h3 class="cax-h">Grupo Caxuxa · Integrações, Consultoria e Gerenciamento <span>2018 – 2023</span></h3>
+      <p class="sec-sub" style="margin:4px 0 18px">Módulos que desenvolvi no Painel Gerencial em Access, ligados ao banco do Linx AutoSystem via ODBC, para a diretoria, a consultoria, a contabilidade e os setores financeiro e fiscal da rede.</p>
+      <div class="mods"><div class="mod"><span class="mod-tag">Financeiro</span><h4>Painel de Controle Financeiro</h4><p>Contas a receber previstas por semana, mês e ano; saldo bancário e conta garantida; entradas e saídas em banco por provento; DRE prévia com vendas, compras e despesas.</p></div><div class="mod"><span class="mod-tag">Financeiro</span><h4>Fiado, Cobrança e Crédito</h4><p>Débito total por modalidade, grupo de clientes, empresa e cliente; controle de cobrança; vales e haver de clientes; cheques devolvidos e remessa de cheques.</p></div><div class="mod"><span class="mod-tag">Conciliação</span><h4>Conciliação de Cheques e Trocos</h4><p>Cheques-troco compensados, a compensar e não compensados no dia; pagamentos com cheque e pendências por banco.</p></div><div class="mod"><span class="mod-tag">Gestão</span><h4>Intercompany entre as empresas</h4><p>Haver intercompany gerado x baixas; unidade que forneceu e que recebeu de outra unidade; capital, circulação e saldo devedor por empresa.</p></div><div class="mod"><span class="mod-tag">Fiscal</span><h4>Auditoria Fiscal e NFC-e</h4><p>NFC-e emitidas e rejeitadas, vendas sem NFC-e, salto de numeração, séries de notas, estoque x SPED, apuração de definitividade, PIS/COFINS e certificados digitais a expirar.</p></div><div class="mod"><span class="mod-tag">Relacionamento</span><h4>Fidelidade e Campanhas</h4><p>Pontos gerados e resgatados por período e empresa, saldo por CPF, clientes bloqueados, campanha de adesivos e sorteios e listas para marketing.</p></div><div class="mod"><span class="mod-tag">Comercial</span><h4>Regras de Preço e Frota</h4><p>Migração e ajuste de regras e tabelas de preço, preços especiais por cliente e forma de pagamento, de-para de frota e alerta de descontos manuais.</p></div><div class="mod"><span class="mod-tag">Consultoria</span><h4>Consultoria e Auditoria de Clientes</h4><p>Levantamentos para a consultoria, inatividade de clientes, clientes que compraram um único dia, passagem de clientes e verificação de alterações em vendas e cadastros.</p></div><div class="mod"><span class="mod-tag">Gerenciamento</span><h4>Vendas, Compras e Estoque</h4><p>Vendas mensais por produto e empresa, vendas por hora e combustível, compras de combustíveis com transporte e CT-e, troca de tanque e capacidade de depósitos.</p></div><div class="mod"><span class="mod-tag">Integração</span><h4>Integrações e Sincronia</h4><p>Exportador XML e status de sincronia, faturas da Neutron, categorias CNAB 240 da Nexxera, log Cielo, relatórios para a contabilidade e atualização automática dos vínculos ODBC.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -406,28 +456,18 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 <section id="formacao">
   <div class="wrap">
     <div class="sec-head"><span class="num">05</span><h2>Formação e Certificações</h2></div>
-    <div class="edu">
-      <div class="box">
-        <h3>Formação Acadêmica</h3>
-        <ul>
-          <li>Graduação em Análise e Desenvolvimento de Sistemas (ADS)<small>Faculdade Anhanguera · cursando, previsão de conclusão: 2027</small></li>
-          <li>Curso complementar Acelere sua Carreira – ADS<small>Anhanguera / Programa de Transformação Cogna · 40h · 2026</small></li>
-          <li>Ciências Contábeis<small>FASF – Faculdade do Alto São Francisco · 1,5 ano concluído (trancado)</small></li>
-          <li>Técnico em Microinformática<small>Colégio Kennedy · concluído</small></li>
-          <li>Técnico em Ajustagem Mecânica, Siderurgia e Metalurgia<small>SENAI / Belgo Mineira · concluído</small></li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Certificações e Especializações</h3>
-        <ul>
-          <li>Linx Academy · Parceiro Certified LINX (2025–2026)<small>84 cursos, ≈92h · Certificação Linx Core (CLC) AutoSystem: implantação, PDV, Smart POS, TEF, distribuidoras (Ipiranga, Raízen, Petrobras) e Stone · Implantação Linx Farma Big, Linx Empório Pró e Varejo Farmacêutico · Jira Software, TestLink, Lei do Bem, Segurança da Informação e LGPD</small></li>
-          <li>AWS Cloud e Artificial Intelligence (AWS Skill Builder, 2026)<small>AI Practitioner (AIF-C01): Official Practice Question Set (95%) e Exam Prep Overview concluídos; Exam Prep Plan e SimuLearn em andamento · Cloud Practitioner (CLF-C02): Exam Prep Overview e SimuLearn concluídos; Cloud Practitioner Essentials em andamento e Cloud Quest (inscrito)</small></li>
-          <li>Santander / DIO – Digital Innovation One (2026)<small>≈117h · Bootcamps Excel com IA e Claude (29h) e Automação com N8N (26h); Primeiros Passos com IA, Construa seu Primeiro App com IA, Automação na Prática e Cibersegurança · Neo4j Certified Professional, IBM Confluent (Kafka), Microsoft DP-700 (Fabric) e AI Reports com Claude Code</small></li>
-          <li>Outros cursos (2026)<small>Prompting Responsável (Microsoft e Founderz) · Introdução à Ciência de Dados (IE University) · Introdução à Programação com Python (Santander Open Academy) · Santander Certificações Financeiras (Academia Rafael Toro, em andamento)</small></li>
-          <li>Treinamentos complementares<small>Segurança da Informação, Governança Ágil (Scrum/Kanban), Administração Active Directory, Microsoft Intune e Linguagem SQL</small></li>
-        </ul>
-        <p style="margin-top:10px;font-size:14px;color:var(--muted)">≈307h de capacitação em 181 cursos (2025–2026).</p>
-      </div>
+    <div class="box" style="margin-bottom:18px">
+      <h3>Formação Acadêmica</h3>
+      <ul>
+        <li>Graduação em Análise e Desenvolvimento de Sistemas (ADS)<small>Faculdade Anhanguera · cursando, previsão de conclusão: 2027</small></li>
+        <li>Ciências Contábeis<small>FASF – Faculdade do Alto São Francisco · 1,5 ano concluído (trancado em 2023)</small></li>
+        <li>Técnico em Microinformática<small>Colégio Kennedy · concluído em 1996</small></li>
+        <li>Técnico em Ajustagem Mecânica, Siderurgia e Metalurgia<small>SENAI / Belgo Mineira · concluído em 1993</small></li>
+      </ul>
+    </div>
+    <h3 class="cert-h">Certificações e Especializações <span>≈307h em 181 cursos (2025–2026)</span></h3>
+    <div class="certs">
+<details class="cert" open><summary><span class="ct-t">Linx Academy · Parceiro Certified LINX</span><span class="ct-m">84 cursos · ≈92h · 2025–2026</span></summary><div class="cert-body"><p>Extrato oficial da Linx Academy, com carga horária e data de cada curso. Cobre os ERPs Linx AutoSystem (postos de combustíveis), Linx Farma Big (farmácias) e Linx Empório Pró (varejo).</p><div class="tblwrap"><table class="ct"><thead><tr><th>Trilha</th><th>Cursos</th><th>Carga horária</th></tr></thead><tbody><tr><td>Certificação Linx Core (CLC) — AutoSystem · 2025</td><td>26</td><td>20h45</td></tr><tr><td>Linx Farma Big — Implantação · 2026</td><td>35</td><td>29h20</td></tr><tr><td>Postos de combustível — AutoSystem · 2026</td><td>4</td><td>6h47</td></tr><tr><td>Varejo, Varejo Farmacêutico e Linx Empório Pró · 2026</td><td>7</td><td>18h40</td></tr><tr><td>Processos, ferramentas e institucional · 2026</td><td>7</td><td>11h31</td></tr><tr><td>Segurança da Informação, LGPD e Compliance · 2025–2026</td><td>5</td><td>4h56</td></tr><tr><td><b>Total</b></td><td><b>84</b></td><td><b>91h59</b></td></tr></tbody></table></div><p><b>Trilhas concluídas:</b> CLC – Linx AutoSystem, CLC – Linx Microvix e CLC – Linx D-TEF (2025); CLC – Linx Farma Cloud, CLC – Linx Empório Pró e Campanha Privacidade e Segurança (2026).</p><p><b>Destaques AutoSystem:</b> jornada de implantação, banco de dados, Config_Local, módulos e rotinas, PDV e PDV 7, Smart POS, D-TEF, QR Linx, Conta Digital Stone, distribuidoras Ipiranga, Petrobras e Raízen, compras, comanda, totem de autoatendimento, conciliação bancária e Gestor APP.</p><p><b>Destaques Linx Farma Big:</b> instalação, operações de caixa e balcão, integrações PDV, cadastros, financeiro avançado, Open Banking, conciliador de cartões, D-TEF, NF-e, NFC-e, SPED e Sintegra, etiquetas de gôndola, sugestão de compras, link de pagamento e módulos adicionais.</p><p><b>Outros:</b> Treinamento Linx Empório Pró (13h58, avaliação nota 100), Certificação Varejo Farmacêutico, Programa Lei do Bem (6h), TestLink, Jira Software, Guardião da Privacidade de Dados e Guardião da Segurança (notas 100).</p><p class="muted">Em andamento: Avaliação CLC AutoSystem v2, Avaliação CLC Linx Farma Big v2 e Linx Farma Big – Ferramentas PDV.</p></div></details><details class="cert"><summary><span class="ct-t">AWS Skill Builder · Cloud e Inteligência Artificial</span><span class="ct-m">2026</span></summary><div class="cert-body"><div class="tblwrap"><table class="ct"><thead><tr><th>Treinamento</th><th>Tipo</th><th>Situação</th><th>Carga</th></tr></thead><tbody><tr><td>AWS Cloud Practitioner Essentials</td><td>Curso digital</td><td>✅ Concluído em 22/11/2026</td><td>12h45</td></tr><tr><td>Official Practice Question Set: AI Practitioner (AIF-C01) — pontuação 95</td><td>Simulado oficial</td><td>✅ Concluído</td><td>30 min</td></tr><tr><td>AWS SimuLearn: Fundamentos da Computação em Nuvem</td><td>Laboratório simulado</td><td>✅ Concluído</td><td>1h</td></tr><tr><td>Exam Prep Plan Overview: Cloud Practitioner (CLF-C02)</td><td>Preparação para exame</td><td>✅ Concluído</td><td>15 min</td></tr><tr><td>Exam Prep Plan Overview: AI Practitioner (AIF-C01)</td><td>Preparação para exame</td><td>✅ Concluído</td><td>15 min</td></tr><tr><td>Exam Prep Plan: AWS Certified AI Practitioner (AIF-C01)</td><td>Plano de aprendizado</td><td>🔄 Em andamento</td><td>22h50</td></tr><tr><td>AWS SimuLearn: AI Practitioner</td><td>Plano de aprendizado</td><td>🔄 Em andamento</td><td>10h</td></tr><tr><td>AWS Cloud Quest: Cloud Practitioner</td><td>Laboratório gamificado</td><td>📝 Inscrito</td><td>12h</td></tr></tbody></table></div><p><a href="evidencias/Certificado_AWS_Cloud_Practitioner_Essentials.pdf" target="_blank" rel="noopener">Ver certificado Cloud Practitioner Essentials →</a></p></div></details><details class="cert"><summary><span class="ct-t">Santander / DIO – Digital Innovation One</span><span class="ct-m">88 certificados · ≈117h · 2026</span></summary><div class="cert-body"><p>88 certificados agrupados por programa. A carga horária usa o certificado do bootcamp quando existe, para não contar as mesmas horas duas vezes.</p><div class="tblwrap"><table class="ct"><thead><tr><th>Programa</th><th>Parceiro</th><th>Período</th><th>Certificados</th><th>Carga</th></tr></thead><tbody><tr><td>Bootcamp Excel com IA e Claude</td><td>Santander</td><td>ago–set/2026</td><td>24</td><td>29h</td></tr><tr><td>Bootcamp Automação com N8N</td><td>Santander</td><td>ago–out/2026</td><td>16</td><td>26h</td></tr><tr><td>Aceleração Primeiros passos com IA</td><td>Santander</td><td>ago/2026</td><td>9</td><td>≈17h</td></tr><tr><td>Bootcamp Neo4j Certified Professional</td><td>Neo4j</td><td>nov/2026</td><td>14</td><td>≈13h</td></tr><tr><td>Bootcamp Construa seu primeiro App com IA</td><td>Santander</td><td>set/2026</td><td>2</td><td>≈8h</td></tr><tr><td>Aceleração Automação na Prática</td><td>Santander</td><td>ago/2026</td><td>6</td><td>≈7h</td></tr><tr><td>Aceleração AI Reports com Excel, GPT Agents e Claude Code</td><td>DIO</td><td>jul–ago/2026</td><td>6</td><td>≈7h</td></tr><tr><td>Bootcamp IBM Confluent — Dados em tempo real para agentes de IA</td><td>IBM / Confluent</td><td>out/2026</td><td>7</td><td>≈6h</td></tr><tr><td>Aceleração Microsoft DP-700 (Fabric)</td><td>Microsoft</td><td>out–nov/2026</td><td>3</td><td>3h</td></tr><tr><td>Introdução à Cibersegurança</td><td>Santander</td><td>mar/2026</td><td>1</td><td>1h</td></tr><tr><td><b>Total</b></td><td></td><td></td><td><b>88</b></td><td><b>≈117h</b></td></tr></tbody></table></div><ul class="skl"><li><b>Grafos:</b> Neo4j (Aura, Desktop, Docker), Cypher, modelagem em grafos, Bloom e dashboards</li><li><b>Engenharia de dados:</b> Microsoft Fabric (DP-700), Apache Kafka, Confluent Cloud, Kafka Connect, CDC e ETL com Power Query</li><li><b>Automação:</b> N8N (workflows, webhooks, APIs, RPA com Python) e integração com serviços externos</li><li><b>Inteligência Artificial:</b> engenharia de prompts, LLMs, agentes de IA, Microsoft Copilot, Claude Code e NotebookLM</li><li><b>Excel e análise:</b> tabelas dinâmicas, fórmulas avançadas, dashboards, validação de dados e SQL com Copilot</li></ul></div></details><details class="cert"><summary><span class="ct-t">Bemisa · Treinamentos corporativos</span><span class="ct-m">56h · 2025–2026</span></summary><div class="cert-body"><div class="tblwrap"><table class="ct"><thead><tr><th>Treinamento</th><th>Entidade</th><th>Carga</th><th>Data</th></tr></thead><tbody><tr><td>CIPAMIN — Comissão Interna de Prevenção de Acidentes na Mineração (NR-22, item 22.36)</td><td>AVM Treinamentos &amp; Engenharia</td><td>40h</td><td>02 a 06/02/2026</td></tr><tr><td>NR-35 — Trabalho em Altura</td><td>SESI João Monlevade</td><td>8h</td><td>19/03/2026</td></tr><tr><td>Direção Defensiva com Prática Veicular</td><td>SEST SENAT João Monlevade</td><td>8h</td><td>22/10/2025</td></tr></tbody></table></div><p><a href="evidencias/Treinamentos_Bemisa_NR22_NR35_Direcao_Defensiva.pdf" target="_blank" rel="noopener">Ver certificados →</a></p></div></details><details class="cert"><summary><span class="ct-t">Anhanguera · Complementares</span><span class="ct-m">40h · 2026</span></summary><div class="cert-body"><ul class="skl"><li><b>Acelere sua Carreira – Análise e Desenvolvimento de Sistemas</b> (Programa de Transformação Cogna, 40h, 2026/2) · <a href="evidencias/Certificado_Acelere_sua_Carreira_ADS.pdf" target="_blank" rel="noopener">certificado</a></li><li><b>Projeto de Extensão I – Programa Contexto à Comunidade:</b> plataforma web do Lar São José, alinhada aos ODS 3 e 10 da ONU · <a href="evidencias/Relatorio_Projeto_Extensao_ADS_Lar_Sao_Jose.pdf" target="_blank" rel="noopener">relatório</a></li></ul></div></details><details class="cert"><summary><span class="ct-t">Outros cursos</span><span class="ct-m">2026</span></summary><div class="cert-body"><ul class="skl"><li>Domine a IA com Prompting Responsável (Microsoft e Founderz)</li><li>Introdução à Ciência de Dados (IE University)</li><li>Introdução à Programação com Python (Santander Open Academy)</li><li>Santander Certificações Financeiras (Academia Rafael Toro, em andamento)</li><li>Treinamentos complementares: Segurança da Informação, Governança Ágil (Scrum/Kanban), Administração Active Directory, Microsoft Intune e Linguagem SQL</li></ul></div></details>
     </div>
   </div>
 </section>
@@ -449,17 +489,48 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 <section id="contato" style="border-bottom:none">
   <div class="wrap">
     <div class="sec-head"><span class="num">07</span><h2>Contato</h2></div>
+    <p class="sec-sub">Aberto a conversas sobre TI, suporte, sistemas, dados e automação. Respondo por e-mail ou WhatsApp.</p>
     <div class="contact">
-      <a class="box" href="mailto:chriscassiomiranda@gmail.com"><span class="label">E-mail</span>chriscassiomiranda@gmail.com</a>
-      <a class="box" href="https://wa.me/5531971443766" target="_blank" rel="noopener"><span class="label">WhatsApp</span>(31) 97144-3766</a>
-      <a class="box" href="https://www.linkedin.com/in/chriscassiomiranda/" target="_blank" rel="noopener"><span class="label">LinkedIn</span>/in/chriscassiomiranda</a>
-      <a class="box" href="https://github.com/christianocassio" target="_blank" rel="noopener"><span class="label">GitHub</span>@christianocassio</a>
+      <a class="box ccard" href="mailto:chriscassiomiranda@gmail.com"><span class="ico">✉</span><span class="label">E-mail</span>chriscassiomiranda@gmail.com</a>
+      <a class="box ccard" href="https://wa.me/5531971443766?text=Ol%C3%A1%20Christiano%2C%20vi%20seu%20portf%C3%B3lio" target="_blank" rel="noopener"><span class="ico">☎</span><span class="label">WhatsApp</span>(31) 97144-3766</a>
+      <a class="box ccard" href="https://www.linkedin.com/in/chriscassiomiranda/" target="_blank" rel="noopener"><span class="ico">in</span><span class="label">LinkedIn</span>/in/chriscassiomiranda</a>
+      <a class="box ccard" href="https://github.com/christianocassio" target="_blank" rel="noopener"><span class="ico">{ }</span><span class="label">GitHub</span>@christianocassio</a>
+      <a class="box ccard" href="evidencias/Curriculo_Christiano_Ti2026.pdf" target="_blank" rel="noopener"><span class="ico">⇩</span><span class="label">Currículo</span>Baixar PDF (3 páginas)</a>
+      <div class="box ccard"><span class="ico">⌖</span><span class="label">Localização</span>João Monlevade – MG · disponível para Belo Horizonte e região</div>
+    </div>
+
+    <div class="dev">
+      <div class="dev-logo"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fd4a3"/><stop offset="1" stop-color="#4c9dff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="#0b0f17" stroke="url(#g)" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="20" fill="url(#g)">CCM</text><circle cx="50" cy="14" r="3" fill="#2fd4a3"/></svg></div>
+      <div class="dev-txt">
+        <span class="label">Sobre o desenvolvimento</span>
+        <h3>CCM Informática e Consultoria</h3>
+        <p>Site criado e mantido por Christiano Cássio Miranda, com desenvolvimento próprio em HTML, CSS e JavaScript, versionado no GitHub e publicado na Netlify. A mesma marca assina as plataformas Autosystem Analytics BI, Alterdata BI Analytics e as ferramentas de gestão de impressoras e coletores.</p>
+        <div class="dev-tags"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">GitHub</span><span class="chip">Netlify</span><span class="chip">Desenvolvido com apoio de IA</span></div>
+      </div>
+      <button class="btn" onclick="document.getElementById('sobre-modal').classList.add('on')">Sobre</button>
     </div>
   </div>
 </section>
 
+<div class="modal" id="sobre-modal" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="modal-box" role="dialog" aria-labelledby="sobre-t">
+    <button class="modal-x" aria-label="Fechar" onclick="document.getElementById('sobre-modal').classList.remove('on')">×</button>
+    <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fd4a3"/><stop offset="1" stop-color="#4c9dff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="#0b0f17" stroke="url(#g)" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="20" fill="url(#g)">CCM</text><circle cx="50" cy="14" r="3" fill="#2fd4a3"/></svg><div><h3 id="sobre-t">Currículo e Portfólio Online</h3><span class="mono" style="color:var(--muted);font-size:13px">versão 2026.12 · ccminforportifolio.netlify.app</span></div></div>
+    <table class="ct" style="min-width:0">
+      <tr><td>Desenvolvedor</td><td>Christiano Cássio Miranda</td></tr>
+      <tr><td>Empresa</td><td>CCM Informática e Consultoria</td></tr>
+      <tr><td>Contato</td><td>+55 (31) 97144-3766 · chriscassiomiranda@gmail.com</td></tr>
+      <tr><td>Código-fonte</td><td><a href="https://github.com/christianocassio/ccminforportifolio" target="_blank" rel="noopener">github.com/christianocassio/ccminforportifolio</a></td></tr>
+      <tr><td>Tecnologias</td><td>HTML5, CSS3, JavaScript · GitHub · Netlify</td></tr>
+    </table>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">© 2026 CCM Informática e Consultoria. Carreira em tecnologia desde 1992.</p>
+  </div>
+</div>
+
 <footer>
-  Desenvolvimento próprio · CCM Informática · carreira desde 1992
+  © 2026 Christiano Cássio Miranda · Desenvolvimento próprio <b style="color:var(--accent)">CCM Informática e Consultoria</b> · carreira desde 1992 ·
+  <a href="#" onclick="document.getElementById('sobre-modal').classList.add('on');return false">Sobre este site</a> ·
+  <a href="linha-do-tempo.html" target="_blank" rel="noopener">Linha do tempo</a>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closePhoto()"><img src="foto.png" alt="Foto ampliada de Christiano Cássio Miranda" loading="lazy"></div>
@@ -467,12 +538,13 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 <script>
   function openPhoto(){document.getElementById('lightbox').classList.add('on')}
   function closePhoto(){document.getElementById('lightbox').classList.remove('on')}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePhoto();document.getElementById('sobre-modal').classList.remove('on')}});
   document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
   const btns=document.querySelectorAll('.filters button');
   btns.forEach(b=>b.addEventListener('click',()=>{
     btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
     const f=b.dataset.f;
+    document.querySelectorAll('.caxuxa-block').forEach(c=>c.style.display=(f==='todos'||f==='caxuxa')?'':'none');
     document.querySelectorAll('.proj').forEach(p=>{
       p.style.display=(f==='todos'||p.dataset.cat.split(' ').includes(f))?'':'none';
     });

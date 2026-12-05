@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha do Tempo — Christiano Cássio Miranda</title>
+<meta name="description" content="Linha do tempo da carreira de Christiano Cássio Miranda, de 1992 até hoje: automação comercial, sistemas, infraestrutura, dados e IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f17;--bg2:#111725;--card:#141b2b;--line:#222c40;--text:#e6ebf3;--muted:#9aa6ba;--accent:#2fd4a3;--accent2:#4c9dff;--warn:#f5b84b;--pink:#ff7ab6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+a{color:var(--accent)}
+.bg{position:fixed;inset:0;background-image:linear-gradient(rgba(47,212,163,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,212,163,.05) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px 24px;display:flex;align-items:center;gap:18px;background:linear-gradient(var(--bg) 70%,transparent)}
+header h1{font-family:"Space Grotesk",sans-serif;font-size:22px}
+header h1 span{color:var(--accent)}
+header .sub{color:var(--muted);font-size:13px}
+header .back{margin-left:auto;font-size:14px;border:1px solid var(--line);padding:7px 12px;border-radius:10px;color:var(--text);text-decoration:none;background:var(--card)}
+.years{position:fixed;top:64px;left:0;right:0;z-index:20;display:flex;gap:6px;padding:6px 24px;overflow-x:auto;scrollbar-width:none}
+.years::-webkit-scrollbar{display:none}
+.years button{font:500 12px "JetBrains Mono",monospace;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.years button.on{background:var(--accent);color:#06261c;border-color:var(--accent)}
+.progress{position:fixed;top:104px;left:24px;right:24px;height:4px;background:var(--line);border-radius:4px;z-index:20}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px}
+.progress b{position:absolute;top:8px;transform:translateX(-50%);font:600 13px "JetBrains Mono",monospace;color:var(--accent);background:var(--bg);padding:0 6px}
+
+#scroller{position:absolute;top:120px;bottom:0;left:0;right:0;overflow-x:auto;overflow-y:hidden;cursor:grab;scroll-behavior:auto}
+#scroller.drag{cursor:grabbing}
+#scroller::-webkit-scrollbar{height:14px}
+#scroller::-webkit-scrollbar-track{background:var(--bg2)}
+#scroller::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px;border:3px solid var(--bg2)}
+#track{position:relative;height:100%;min-height:520px}
+.axis{position:absolute;left:0;right:0;top:50%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink),var(--accent));opacity:.55}
+.yr{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:2}
+.yr .dot{width:10px;height:10px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);margin:0 auto}
+.yr.big .dot{width:22px;height:22px;box-shadow:0 0 0 6px rgba(47,212,163,.15),0 0 18px var(--accent);animation:pulse 2.4s infinite}
+.yr .lbl{position:absolute;left:50%;top:22px;transform:translateX(-50%);font:600 14px "JetBrains Mono",monospace;color:var(--muted)}
+.yr.big .lbl{color:var(--accent);font-size:17px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(47,212,163,.15),0 0 18px var(--accent)}50%{box-shadow:0 0 0 12px rgba(47,212,163,.05),0 0 28px var(--accent)}}
+
+.ev{position:absolute;width:280px;transform:translateX(-50%);z-index:3}
+.ev .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(20px) scale(.95);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.ev.in .card{opacity:1;transform:none}
+.ev .card:hover{border-color:var(--c,var(--accent))}
+.ev.up{bottom:calc(50% + 36px)}
+.ev.down{top:calc(50% + 46px)}
+.ev .card::after{content:"";position:absolute;left:50%;width:14px;height:14px;background:var(--card);border:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.ev.up .card::after{bottom:-8px;border-top:none;border-left:none}
+.ev.down .card::after{top:-8px;border-bottom:none;border-right:none}
+.ev .stem{position:absolute;left:50%;width:2px;background:var(--c,var(--accent));opacity:.5}
+.ev.up .stem{top:100%;height:30px}
+.ev.down .stem{bottom:100%;height:40px}
+.ev .date{display:inline-block;font:600 12px "JetBrains Mono",monospace;color:#06261c;background:var(--c,var(--accent));padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.ev .icon{float:right;font-size:22px;line-height:1}
+.ev h3{font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:4px}
+.ev .org{font-size:13px;color:var(--c,var(--accent));margin-bottom:6px}
+.ev p{font-size:13px;color:var(--muted);line-height:1.5}
+.ev .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.ev .tags span{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.c-career{--c:var(--accent)}.c-study{--c:var(--accent2)}.c-project{--c:var(--warn)}.c-own{--c:var(--pink)}
+
+.legend{position:fixed;bottom:24px;left:24px;z-index:20;display:flex;gap:14px;font-size:12px;color:var(--muted);background:rgba(11,15,23,.85);padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ctrl{position:fixed;bottom:24px;right:24px;z-index:20;display:flex;gap:8px}
+.ctrl button{font:600 14px Inter,sans-serif;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.ctrl button:hover{border-color:var(--accent)}
+.ctrl button.play.on{background:var(--accent);color:#06261c}
+.hint{position:fixed;bottom:70px;right:24px;z-index:20;font-size:12px;color:var(--muted)}
+.start,.end{position:absolute;top:50%;transform:translateY(-50%);width:300px}
+.start h2,.end h2{font-family:"Space Grotesk",sans-serif;font-size:30px;line-height:1.15}
+.start h2 span,.end h2 span{color:var(--accent)}
+.start p,.end p{color:var(--muted);margin-top:10px;font-size:14px}
+@media (max-width:700px){.ev{width:230px}.legend{display:none}header .sub{display:none}}
+@media (prefers-reduced-motion:reduce){.ev .card{transition:none}.yr.big .dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <h1>Linha do <span>Tempo</span></h1>
+  <span class="sub">Christiano Cássio Miranda · de 1992 até hoje</span>
+  <a class="back" href="index.html">← Voltar ao portfólio</a>
+</header>
+<nav class="years" id="years" aria-label="Ir para o ano"></nav>
+<div class="progress"><i id="bar"></i><b id="curYear">1992</b></div>
+
+<div id="scroller" tabindex="0" aria-label="Linha do tempo horizontal. Use a roda do mouse, arraste ou as setas.">
+  <div id="track">
+    <div class="axis"></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i style="background:var(--accent)"></i>Carreira</span>
+  <span><i style="background:var(--accent2)"></i>Estudos</span>
+  <span><i style="background:var(--warn)"></i>Projetos</span>
+  <span><i style="background:var(--pink)"></i>Negócio próprio</span>
+</div>
+<div class="hint">Role com o mouse, arraste ou use ← →</div>
+<div class="ctrl">
+  <button onclick="go(-1)" aria-label="Anterior">←</button>
+  <button class="play" id="play" onclick="togglePlay()">▶ Reproduzir</button>
+  <button onclick="go(1)" aria-label="Próximo">→</button>
+</div>
+
+<script>
+const EVENTS=[
+ {y:1992,d:'Out/1992',t:'Primeiro emprego: Menor Aprendiz',o:'ArcelorMittal (Belgo Mineira)',p:'Projeto Curumim: formação em todo o processo siderúrgico, da mineração ao fio-máquina, pontes rolantes, qualidade e primeiros socorros.',c:'career',i:'🏭',tags:['Siderurgia']},
+ {y:1993,d:'1993',t:'Técnico em Ajustagem Mecânica',o:'SENAI / Belgo Mineira',p:'Formação técnica em ajustagem mecânica, siderurgia e metalurgia.',c:'study',i:'🎓'},
+ {y:1993,d:'Dez/1993',t:'De ajudante de mecânico a programador',o:'Setem Serviços Técnicos',p:'Promovido à área administrativa como técnico de informática e programador; sistemas internos em Access e Visual Basic.',c:'career',i:'💻',tags:['Access','Visual Basic']},
+ {y:1996,d:'1996',t:'Técnico em Microinformática',o:'Colégio Kennedy',p:'A formação que abriu a carreira em tecnologia.',c:'study',i:'🎓'},
+ {y:1999,d:'Nov/1999',t:'Automação de postos pelo Brasil',o:'Informinas Informática',p:'Técnico de comunicação de dados: instalação, manutenção e automação de postos em Minas Gerais e outros estados, depois suporte interno em BH.',c:'career',i:'⛽',tags:['Automação comercial']},
+ {y:2002,d:'Out/2002',t:'Negócio próprio: CCM Informática',o:'Espírito Santo',p:'Vendas e suporte para cerca de 30 postos em Cariacica, Vitória, Vila Velha, Serra, Guarapari e São Mateus: bombas, PDV, TEF e rotinas fiscais.',c:'own',i:'🚀',tags:['PDV','TEF','SPED']},
+ {y:2009,d:'Jan/2009',t:'Qualidade e gestão administrativa',o:'Construtora Amarq',p:'Inspetor de qualidade e gestor administrativo; implantação de software de gestão integrada.',c:'career',i:'🏗️'},
+ {y:2012,d:'Abr/2012',t:'Gestão de contrato de drenagem',o:'Contatos Construções',p:'Rotinas administrativas e financeiras, prazos, custos e notas fiscais.',c:'career',i:'📋'},
+ {y:2013,d:'Ago/2013',t:'Gerente comercial e técnico',o:'Informinas Informática',p:'Suporte à automação de postos e direção comercial da unidade.',c:'career',i:'🤝'},
+ {y:2018,d:'Jul/2018',t:'Gestor de Sistemas e TI',o:'Grupo Caxuxa',p:'TI de cerca de 40 CNPJs e 800 usuários. Início do Painel Gerencial em Access integrado ao Linx AutoSystem.',c:'career',i:'🏢',tags:['Linx AutoSystem','Access','ODBC']},
+ {y:2018,d:'Ago/2018',t:'D-TEF em toda a rede',o:'Grupo Caxuxa · Linx',p:'Pagamento eletrônico implantado em todos os postos e restaurantes até mar/2019.',c:'project',i:'💳'},
+ {y:2019,d:'2019',t:'Conciliação e faturamento automáticos',o:'Grupo Caxuxa · Linx, Nexxera, MGS',p:'Conciliador de cartões, portal de capital bancário, plataforma de faturamento automático (em uso até hoje) e nova loja de peças.',c:'project',i:'⚙️',tags:['Nexxera','Neutron']},
+ {y:2020,d:'2020',t:'NFC-e, fidelidade e pista',o:'Grupo Caxuxa',p:'NFC-e nos restaurantes, conciliador de extratos, app de fidelidade, PDV móvel diesel, PAGFOR e LMC automático.',c:'project',i:'🧾'},
+ {y:2023,d:'Dez/2023',t:'15 projetos entregues',o:'Grupo Caxuxa',p:'Encerramento do ciclo com 15 projetos de integração concluídos e o Painel Gerencial como base da gestão da rede.',c:'project',i:'🏁'},
+ {y:2024,d:'Jan/2024',t:'Projetos nacionais',o:'Positivo · Algar Tech · Arklok',p:'Agências Itaú e Santander, PDVs do Carrefour e equipamentos da Localiza.',c:'career',i:'🏦'},
+ {y:2024,d:'Nov/2024',t:'Gerente geral',o:'Posto Vargem Linda',p:'Três unidades de negócio, medição automatizada de combustíveis e padronização fiscal.',c:'career',i:'⛽'},
+ {y:2025,d:'Abr/2025',t:'Certificação Linx Core',o:'Linx Academy',p:'CLC AutoSystem, Microvix e D-TEF. Até 2026: 84 cursos e ≈92h.',c:'study',i:'📚'},
+ {y:2025,d:'2025',t:'Graduação em ADS',o:'Anhanguera',p:'Início do curso de Análise e Desenvolvimento de Sistemas, com conclusão prevista para 2027.',c:'study',i:'🎓'},
+ {y:2025,d:'Jul/2025',t:'TI do zero numa mineradora',o:'Bemisa Mineração',p:'Rede, fibra óptica, rádio enlace, Active Directory, Intune e automação com Microsoft Graph.',c:'career',i:'⛰️',tags:['AD','Intune','Graph API']},
+ {y:2026,d:'2026',t:'Projeto de Extensão: Lar São José',o:'Anhanguera · ODS 3 e 10 da ONU',p:'Plataforma web para uma instituição de idosos de João Monlevade, com doações e acessibilidade.',c:'study',i:'💙'},
+ {y:2026,d:'Ago/2026',t:'Autosystem Analytics BI',o:'Plataforma própria',p:'BI sobre o banco do Linx AutoSystem, em produção na Rede Caxuxa.',c:'own',i:'📊',tags:['Node.js','PostgreSQL']},
+ {y:2026,d:'Set/2026',t:'Pedágio Free Flow',o:'RAC Veículos',p:'Plataforma web com IA: mais de 11 mil passagens apuradas e pagas antes da anistia federal.',c:'career',i:'🚗'},
+ {y:2026,d:'Nov/2026',t:'Suporte N2/N3 no CD da Pague Menos',o:'Voke',p:'Plataformas próprias de gestão de impressoras (replicada em todos os CDs) e de inventário de coletores.',c:'career',i:'🖨️',tags:['Python','Meraki']},
+ {y:2026,d:'Dez/2026',t:'Alterdata BI e 181 cursos',o:'Plataforma própria · capacitação',p:'BI para contabilidade em desenvolvimento e ≈307h de cursos em 2025–2026: Linx, AWS, IA, N8N, Neo4j.',c:'own',i:'✨'},
+ {y:2027,d:'2027',t:'Formatura em ADS',o:'Anhanguera · previsão',p:'Próximo marco: conclusão da graduação.',c:'study',i:'🎯'}
+];
+const START=1992, END=2027, STEP=170, PAD=420, GAP=60;
+const track=document.getElementById('track'), sc=document.getElementById('scroller');
+// posições: eventos em sequência (fileiras alternadas), anos ancorados no 1º evento do ano
+const evX=[]; let x=PAD, prevY=null;
+EVENTS.forEach((e,i)=>{ if(prevY!==null){ x+=STEP + (e.y!==prevY? Math.min(e.y-prevY-1,3)*GAP : 0);} evX.push(x); prevY=e.y; });
+const anchor={}; EVENTS.forEach((e,i)=>{ if(!(e.y in anchor)) anchor[e.y]=evX[i]; });
+const ys=Object.keys(anchor).map(Number).sort((a,b)=>a-b);
+function X(y){ if(y in anchor) return anchor[y]; let lo=ys.filter(v=>v<y).pop(), hi=ys.find(v=>v>y); if(lo===undefined) return anchor[hi]-(hi-y)*GAP; if(hi===undefined) return anchor[lo]+(y-lo)*GAP; return anchor[lo]+(anchor[hi]-anchor[lo])*(y-lo)/(hi-lo); }
+const width=evX[evX.length-1]+PAD+340; track.style.width=width+'px';
+track.insertAdjacentHTML('beforeend',`<div class="start" style="left:60px"><h2>De aprendiz a <span>desenvolvedor</span></h2><p>Mais de 30 anos entre siderurgia, automação comercial, sistemas, infraestrutura, dados e IA.</p></div>`);
+track.insertAdjacentHTML('beforeend',`<div class="end" style="left:${evX[evX.length-1]+200}px"><h2>E a história <span>continua</span>.</h2><p><a href="index.html#contato">Vamos conversar →</a></p></div>`);
+const bigYears=new Set(EVENTS.map(e=>e.y));
+for(let y=START;y<=END;y++){
+  track.insertAdjacentHTML('beforeend',`<div class="yr ${bigYears.has(y)?'big':''}" style="left:${X(y)}px" data-y="${y}"><div class="dot"></div><div class="lbl">${bigYears.has(y)?y:''}</div></div>`);
+}
+EVENTS.forEach((e,idx)=>{
+  const up=idx%2===0;
+  const tags=e.tags?`<div class="tags">${e.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:'';
+  track.insertAdjacentHTML('beforeend',`<div class="ev ${up?'up':'down'} c-${e.c}" style="left:${evX[idx]}px"><div class="card"><span class="icon">${e.i}</span><span class="date">${e.d}</span><h3>${e.t}</h3><div class="org">${e.o}</div><p>${e.p}</p>${tags}</div><div class="stem"></div></div>`);
+});
+// year buttons
+const yrs=document.getElementById('years');
+[...bigYears].sort().forEach(y=>{const b=document.createElement('button');b.textContent=y;b.onclick=()=>scrollToYear(y);b.dataset.y=y;yrs.appendChild(b)});
+function scrollToYear(y){sc.scrollTo({left:X(y)-sc.clientWidth/2,behavior:'smooth'})}
+// reveal animation
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{root:sc,rootMargin:'0px -8% 0px -8%'});
+document.querySelectorAll('.ev').forEach(el=>io.observe(el));
+// progress + current year
+const bar=document.getElementById('bar'), cur=document.getElementById('curYear');
+function upd(){
+  const max=sc.scrollWidth-sc.clientWidth, r=max?sc.scrollLeft/max:0;
+  bar.style.width=(r*100)+'%';
+  const center=sc.scrollLeft+sc.clientWidth/2;
+  let y=START; for(let k=START;k<=END;k++){ if(X(k)<=center) y=k; }
+  cur.textContent=y; cur.style.left=(r*100)+'%';
+  yrs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.y===y||(+b.dataset.y<=y&&!yrs.querySelector(`[data-y="${y}"]`)&&b===[...yrs.children].filter(x=>+x.dataset.y<=y).pop())));
+}
+sc.addEventListener('scroll',upd,{passive:true});
+// wheel -> horizontal
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY*1.2;e.preventDefault()}},{passive:false});
+// drag
+let down=false,sx=0,sl=0;
+sc.addEventListener('mousedown',e=>{down=true;sx=e.pageX;sl=sc.scrollLeft;sc.classList.add('drag')});
+addEventListener('mouseup',()=>{down=false;sc.classList.remove('drag')});
+addEventListener('mousemove',e=>{if(down){sc.scrollLeft=sl-(e.pageX-sx)}});
+// keys
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key===' '){togglePlay();e.preventDefault()}});
+function go(dir){stopPlay();sc.scrollBy({left:dir*STEP*2,behavior:'smooth'})}
+// autoplay
+let timer=null;
+function togglePlay(){timer?stopPlay():startPlay()}
+function startPlay(){document.getElementById('play').classList.add('on');document.getElementById('play').textContent='❚❚ Pausar';timer=setInterval(()=>{if(sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-2){stopPlay();return}sc.scrollLeft+=2},16)}
+function stopPlay(){clearInterval(timer);timer=null;document.getElementById('play').classList.remove('on');document.getElementById('play').textContent='▶ Reproduzir'}
+upd();
+setTimeout(()=>document.querySelectorAll('.ev').forEach(el=>{const r=el.getBoundingClientRect();if(r.left<innerWidth)el.classList.add('in')}),200);
+</script>
+</body>
+</html>
