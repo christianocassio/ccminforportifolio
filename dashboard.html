@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;border
   <section class="tiles" aria-label="Números-chave">
     <div class="tile"><b>34</b><span>anos de carreira (1992–2026)</span></div>
     <div class="tile"><b>40</b><span>CNPJs e 800 usuários no Grupo Caxuxa</span></div>
-    <div class="tile"><b>22</b><span>projetos entregues (15 na Caxuxa)</span></div>
+    <div class="tile"><b>23</b><span>projetos entregues (15 na Caxuxa)</span></div>
     <div class="tile"><b>307h</b><span>em 181 cursos (2025–2026)</span></div>
     <div class="tile"><b>1.741</b><span>tabelas do AutoSystem no Painel Gerencial</span></div>
   </section>
@@ -100,8 +100,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;border
     </section>
 
     <section class="card" id="c-proj">
-      <h2>Projetos iniciados por ano</h2>
-      <p class="lead">2019 e 2020 concentram a integração da Caxuxa; 2026 traz as plataformas próprias.</p>
+      <h2>Projetos por ano</h2>
+      <p class="lead">Primeira plataforma na Setem (1993–99); 15 projetos da Caxuxa em sequência de 2018 a 2023 (na prática, 2 a 3 corriam em paralelo); 2026 traz as plataformas próprias.</p>
       <button class="tog">Ver tabela</button>
       <div class="legend" id="lg-proj"></div>
       <div id="proj"></div>
@@ -210,8 +210,10 @@ function vbar(x,y,w,h,r=4){r=Math.min(r,w/2,h/2);return `M${x},${y+h}V${y+r}Q${x
 
 /* 3. PROJETOS POR ANO (empilhado) */
 (function(){
-  const S=[{k:'cax',n:'Grupo Caxuxa',c:'var(--s2)'},{k:'pro',n:'Próprios e outros',c:'var(--s4)'}];
-  const D=[{y:2018,cax:2,pro:0},{y:2019,cax:6,pro:0},{y:2020,cax:7,pro:0},{y:2021,cax:0,pro:0},{y:2022,cax:0,pro:0},{y:2023,cax:0,pro:0},{y:2024,cax:0,pro:0},{y:2025,cax:0,pro:0},{y:2026,cax:0,pro:7}];
+  const S=[{k:'set',n:'Setem',c:'var(--s3)'},{k:'cax',n:'Grupo Caxuxa',c:'var(--s2)'},{k:'pro',n:'Próprios e outros',c:'var(--s4)'}];
+  const D=[{y:'93–99',set:1,cax:0,pro:0},{y:2018,cax:2,pro:0},{y:2019,cax:3,pro:0},{y:2020,cax:3,pro:0},{y:2021,cax:3,pro:0},{y:2022,cax:2,pro:0},{y:2023,cax:2,pro:0},{y:2024,cax:0,pro:0},{y:2025,cax:0,pro:0},{y:2026,cax:0,pro:7}];
+  D.forEach(d=>d.set=d.set||0);
+  const NAMES={'93–99':'Apuração homem-hora e faturamento',2018:'D-TEF fixo · Painel Gerencial',2019:'Conciliador de cartões · Faturamento automático MGS · Portal scanner/e-mail',2020:'POS móvel gasolina · Capital bancário · Loja de peças',2021:'Saneamento restaurantes · NFC-e · Conciliador de extratos',2022:'App fidelidade · PAGFOR',2023:'PDV móvel diesel · LMC automático',2026:'Impressoras · Coletores · Free Flow RAC · Autosystem BI · Alterdata BI · Lar São José · Portfólio'};
   const W=520,H=250,L=30,B=26,T=14,max=8,bw=34;
   const step=(W-L-10)/D.length, Y=v=>H-B-(v/max)*(H-B-T);
   const s=svg(W,H);
@@ -221,14 +223,14 @@ function vbar(x,y,w,h,r=4){r=Math.min(r,w/2,h/2);return `M${x},${y+h}V${y+r}Q${x
     parts.forEach((se,pi)=>{const v=d[se.k],y1=Y(acc+v),y0=Y(acc);const h=y0-y1-(pi<parts.length-1?2:0);
       const isTop=pi===parts.length-1;
       el('path',{d:isTop?vbar(x,y1,bw,h):`M${x},${y1}h${bw}v${h}h${-bw}Z`,fill:se.c},s);acc+=v});
-    const tot=d.cax+d.pro; if(tot) txt(s,cx,Y(tot)-6,tot,{'text-anchor':'middle',class:'val'});
+    const tot=d.set+d.cax+d.pro; if(tot) txt(s,cx,Y(tot)-6,tot,{'text-anchor':'middle',class:'val'});
     txt(s,cx,H-8,d.y,{'text-anchor':'middle'});
     const hit=el('rect',{x:cx-step/2,y:T,width:step,height:H-B-T,class:'hit',tabindex:0},s);
-    bindTip(hit,`<b>${d.y}</b>Grupo Caxuxa: ${d.cax}<br>Próprios e outros: ${d.pro}`);
+    bindTip(hit,`<b>${d.y==='93–99'?'1993–1999':d.y}</b>${d.set?'Setem: '+d.set:'Grupo Caxuxa: '+d.cax+'<br>Próprios e outros: '+d.pro}${NAMES[d.y]?'<br><small>'+NAMES[d.y]+'</small>':''}`);
   });
   document.getElementById('proj').appendChild(s);
   legend('lg-proj',S);
-  table('t-proj',['Ano','Grupo Caxuxa','Próprios e outros','Total'],D.filter(d=>d.cax+d.pro).map(d=>[d.y,d.cax,d.pro,d.cax+d.pro]));
+  table('t-proj',['Ano','Setem','Grupo Caxuxa','Próprios e outros','Total','Projetos'],D.filter(d=>d.set+d.cax+d.pro).map(d=>[d.y==='93–99'?'1993–1999':d.y,d.set,d.cax,d.pro,d.set+d.cax+d.pro,NAMES[d.y]||'']));
 })();
 
 /* 4 e 5. BARRAS HORIZONTAIS SIMPLES */
