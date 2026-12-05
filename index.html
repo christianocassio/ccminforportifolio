@@ -1,552 +1,539 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christiano Cássio Miranda - Profissional de Ti, Programador e Analista de Dados</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christiano Cássio Miranda - Profissional de TI, Programador e Analista de Dados</title>
+<meta name="description" content="Christiano Cássio Miranda: mais de 30 anos em TI, infraestrutura, automação comercial, ERPs (Linx/TOTVS) e bancos de dados. Analista de Suporte N2/N3, desenvolvedor de plataformas de BI e automação. Belo Horizonte e região.">
+<meta property="og:title" content="Christiano Cássio Miranda — TI, Sistemas e Dados">
+<meta property="og:description" content="Currículo e portfólio: suporte N2/N3, infraestrutura, ERPs Linx e TOTVS, PostgreSQL, BI e automação com Python e IA.">
+<meta property="og:image" content="https://ccminforportifolio.netlify.app/foto.jpg">
+<meta property="og:url" content="https://ccminforportifolio.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#111725; --card:#141b2b; --line:#222c40;
+  --text:#e6ebf3; --muted:#9aa6ba; --accent:#2fd4a3; --accent2:#4c9dff; --warn:#f5b84b;
+  --radius:14px; --max:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",monospace}
 
-        body {
-            background-color: #0a0a1a;
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-        }
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--text)}
+.brand b{color:var(--accent)}
+.menu{display:flex;gap:22px;font-size:14px}
+.menu a{color:var(--muted)}
+.menu a:hover{color:var(--text);text-decoration:none}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}
 
-        /* Animated grid background */
-        .grid-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image:
-                linear-gradient(rgba(0, 255, 170, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 170, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
-            z-index: 0;
-        }
+/* HERO */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(47,212,163,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,212,163,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center;padding-top:72px;padding-bottom:64px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);background:rgba(47,212,163,.08);border:1px solid rgba(47,212,163,.25);padding:5px 12px;border-radius:99px}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.hero h1{font-size:clamp(34px,5.5vw,56px);margin:18px 0 12px}
+.hero h1 span{color:var(--accent)}
+.hero .role{font-size:clamp(17px,2.2vw,21px);color:var(--text);font-weight:500}
+.hero .lead{color:var(--muted);margin-top:14px;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#06261c;border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.photo{width:280px;height:280px;border-radius:50%;padding:6px;background:conic-gradient(var(--accent),var(--accent2),var(--accent));cursor:zoom-in}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg)}
+.contact-line{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--muted)}
 
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-1px;padding:32px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;color:var(--accent)}
+.stat span{font-size:14px;color:var(--muted)}
 
-        /* Floating particles */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            overflow: hidden;
-        }
+/* SECTIONS */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-head .num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:14px}
+.sec-head h2{font-size:clamp(26px,3.4vw,34px)}
+.sec-sub{color:var(--muted);margin:-16px 0 28px;max-width:720px}
+.about p{color:var(--text);max-width:820px;margin-bottom:14px}
+.about p strong{color:var(--accent)}
 
-        .particle {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: rgba(0, 255, 170, 0.6);
-            border-radius: 50%;
-            animation: float linear infinite;
-            box-shadow: 0 0 6px rgba(0, 255, 170, 0.4);
-        }
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.skill h3{font-size:17px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
 
-        @keyframes float {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-10vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
+/* PROJECTS */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:500 13px Inter,sans-serif;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:99px;cursor:pointer}
+.filters button.on{color:#06261c;background:var(--accent);border-color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.proj:hover{border-color:rgba(47,212,163,.5);transform:translateY(-2px)}
+.proj .meta{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);margin-bottom:10px}
+.status{color:var(--accent)}
+.status.dev{color:var(--warn)}
+.proj h3{font-size:19px;margin-bottom:4px}
+.proj .where{font-size:14px;color:var(--accent2);margin-bottom:10px}
+.proj p{font-size:15px;color:var(--muted);margin-bottom:12px}
+.proj ul{font-size:14px;color:var(--text);padding-left:18px;margin-bottom:14px}
+.proj ul li{margin-bottom:4px}
+.proj .result{font-size:14px;border-left:3px solid var(--accent);padding:6px 0 6px 12px;margin-bottom:14px;color:var(--text)}
+.proj .chips{margin-top:auto}
+.proj .links{margin-top:12px;font-size:14px}
 
-        /* Glowing circle behind text */
-        .glow-circle {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 255, 170, 0.08) 0%, transparent 70%);
-            animation: pulseGlow 4s ease-in-out infinite;
-            z-index: 1;
-        }
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:28px}
+.job::before{content:"";position:absolute;left:-28px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.job .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent)}
+.job h3{font-size:19px;margin:2px 0}
+.job .co{color:var(--muted);font-size:15px;margin-bottom:8px}
+.job ul{padding-left:18px;color:var(--text);font-size:15px}
+.job ul li{margin-bottom:5px}
+details.older{margin-top:8px}
+details.older summary{cursor:pointer;color:var(--accent);font-weight:600;margin-bottom:20px;list-style:none}
+details.older summary::-webkit-details-marker{display:none}
+details.older summary::before{content:"+ "}
+details.older[open] summary::before{content:"− "}
 
-        @keyframes pulseGlow {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
-        }
+/* EDU */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.box h3{font-size:18px;margin-bottom:12px}
+.box ul{list-style:none}
+.box li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.box li:last-child{border-bottom:none}
+.box li small{display:block;color:var(--muted);font-size:13px}
 
-        /* Rotating ring */
-        .ring {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 420px;
-            height: 420px;
-            border: 1px solid rgba(0, 255, 170, 0.15);
-            border-radius: 50%;
-            animation: rotateSlow 30s linear infinite;
-            z-index: 1;
-        }
+/* CONTACT */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.contact a.box{color:var(--text);display:block}
+.contact a.box:hover{border-color:var(--accent);text-decoration:none}
+.contact .label{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);display:block;margin-bottom:4px}
+footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 
-        .ring::before {
-            content: '';
-            position: absolute;
-            top: -4px;
-            left: 50%;
-            width: 8px;
-            height: 8px;
-            background: #00ffaa;
-            border-radius: 50%;
-            box-shadow: 0 0 15px #00ffaa;
-        }
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:12px}
 
-        .ring2 {
-            width: 480px;
-            height: 480px;
-            border-color: rgba(0, 150, 255, 0.1);
-            animation-direction: reverse;
-            animation-duration: 25s;
-        }
-
-        .ring2::before {
-            background: #0096ff;
-            box-shadow: 0 0 15px #0096ff;
-        }
-
-        @keyframes rotateSlow {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        /* Horizontal scan line */
-        .scanline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.3), transparent);
-            animation: scanDown 8s linear infinite;
-            z-index: 2;
-        }
-
-        @keyframes scanDown {
-            0% { top: -2px; }
-            100% { top: 100%; }
-        }
-
-        /* Main content */
-        .container {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            text-align: center;
-            padding: 20px;
-        }
-
-        /* Top decorative brackets */
-        .brackets {
-            font-size: 14px;
-            color: #00ffaa;
-            letter-spacing: 12px;
-            margin-bottom: 30px;
-            opacity: 0;
-            animation: fadeInDown 1s ease 0.5s forwards;
-            font-family: 'Courier New', monospace;
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Name */
-        .name {
-            font-size: clamp(28px, 5vw, 52px);
-            font-weight: 700;
-            letter-spacing: 4px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            opacity: 0;
-            animation: fadeIn 1.5s ease 0.8s forwards;
-            text-shadow: 0 0 30px rgba(0, 255, 170, 0.3);
-        }
-
-        .name .first-name {
-            color: #ffffff;
-        }
-
-        .name .last-name {
-            color: #00ffaa;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Divider line */
-        .divider {
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00ffaa, #0096ff, transparent);
-            margin: 10px auto 20px;
-            animation: expandLine 1.5s ease 1.2s forwards;
-        }
-
-        @keyframes expandLine {
-            from { width: 0; }
-            to { width: min(500px, 80vw); }
-        }
-
-        /* Title / Role */
-        .role {
-            font-size: clamp(14px, 2.5vw, 20px);
-            color: #a0a0c0;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            margin-bottom: 50px;
-            opacity: 0;
-            animation: fadeInUp 1s ease 1.8s forwards;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Enter button */
-        .enter-btn {
-            display: inline-block;
-            padding: 14px 50px;
-            border: 1px solid #00ffaa;
-            color: #00ffaa;
-            text-decoration: none;
-            font-size: 14px;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            animation: fadeInUp 1s ease 2.2s forwards;
-            cursor: pointer;
-            background: transparent;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .enter-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.15), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .enter-btn:hover::before {
-            left: 100%;
-        }
-
-        .enter-btn:hover {
-            background: rgba(0, 255, 170, 0.1);
-            box-shadow: 0 0 30px rgba(0, 255, 170, 0.2), inset 0 0 30px rgba(0, 255, 170, 0.05);
-            transform: scale(1.05);
-        }
-
-        /* Corner decorations */
-        .corner {
-            position: fixed;
-            width: 40px;
-            height: 40px;
-            z-index: 10;
-        }
-
-        .corner-tl {
-            top: 20px;
-            left: 20px;
-            border-top: 2px solid rgba(0, 255, 170, 0.4);
-            border-left: 2px solid rgba(0, 255, 170, 0.4);
-        }
-
-        .corner-tr {
-            top: 20px;
-            right: 20px;
-            border-top: 2px solid rgba(0, 255, 170, 0.4);
-            border-right: 2px solid rgba(0, 255, 170, 0.4);
-        }
-
-        .corner-bl {
-            bottom: 20px;
-            left: 20px;
-            border-bottom: 2px solid rgba(0, 255, 170, 0.4);
-            border-left: 2px solid rgba(0, 255, 170, 0.4);
-        }
-
-        .corner-br {
-            bottom: 20px;
-            right: 20px;
-            border-bottom: 2px solid rgba(0, 255, 170, 0.4);
-            border-right: 2px solid rgba(0, 255, 170, 0.4);
-        }
-
-        /* Typing cursor effect on role text */
-        .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1em;
-            background: #00ffaa;
-            margin-left: 4px;
-            animation: blink 1s step-end infinite;
-            vertical-align: text-bottom;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        /* Bottom status bar */
-        .status-bar {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 11px;
-            color: rgba(0, 255, 170, 0.4);
-            letter-spacing: 3px;
-            font-family: 'Courier New', monospace;
-            z-index: 10;
-            opacity: 0;
-            animation: fadeIn 1s ease 2.5s forwards;
-        }
-
-        /* Avatar com anel giratório (pausa no clique, zoom 4x no duplo clique) */
-        .avatar-wrap {
-            opacity: 0;
-            animation: fadeIn 1.2s ease 0.35s forwards;
-        }
-        .avatar-ring {
-            position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 26px;
-            border-radius: 50%;
-            background: conic-gradient(from 200deg, #00ffaa, #0096ff, transparent 60%);
-            padding: 3px;
-            animation: spinAvatar 10s linear infinite;
-            cursor: pointer;
-        }
-        .avatar-ring.paused {
-            animation: none;
-            transform: rotate(0deg);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .avatar-ring { animation: none; }
-        }
-        @keyframes spinAvatar {
-            to { transform: rotate(360deg); }
-        }
-        .avatar-ring img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #0a0a1a;
-            background: #0a0a1a;
-        }
-
-        /* Lightbox de zoom da foto */
-        .avatar-lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            background: rgba(10, 10, 26, 0.92);
-            backdrop-filter: blur(4px);
-        }
-        .avatar-lightbox.open { display: flex; }
-        .avatar-lightbox .zoom-ring {
-            width: 560px;
-            height: 560px;
-            max-width: 82vw;
-            max-height: 82vw;
-            border-radius: 50%;
-            background: conic-gradient(from 200deg, #00ffaa, #0096ff, transparent 60%);
-            padding: 6px;
-            box-shadow: 0 0 60px rgba(0, 255, 170, 0.25);
-        }
-        .avatar-lightbox .zoom-ring img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #0a0a1a;
-            background: #0a0a1a;
-        }
-        .avatar-lightbox .lb-close {
-            position: absolute;
-            top: 24px;
-            right: 28px;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid rgba(0, 255, 170, 0.4);
-            background: #0a0a1a;
-            color: #00ffaa;
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-        }
-        .avatar-lightbox .lb-close:hover {
-            background: #00ffaa;
-            color: #0a0a1a;
-        }
-        .avatar-lightbox .lb-hint {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            letter-spacing: 3px;
-            color: rgba(0, 255, 170, 0.5);
-            text-transform: uppercase;
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .ring, .ring2 {
-                display: none;
-            }
-            .glow-circle {
-                width: 300px;
-                height: 300px;
-            }
-            .corner {
-                width: 25px;
-                height: 25px;
-            }
-        }
-    </style>
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;text-align:left}
+  .photo{width:180px;height:180px;order:-1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .edu{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{padding:12px 24px;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+}
+@media print{
+  nav,.cta,.filters,.lightbox,.photo{display:none!important}
+  body{background:#fff;color:#000}
+  section,.hero{border:none;padding:16px 0}
+  .stat,.skill,.proj,.box{background:#fff;border-color:#ccc}
+  .proj p,.job .co,.stat span,.box li small{color:#333}
+  details.older>*{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2WZ06X95Q4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2WZ06X95Q4');
+</script>
 </head>
 <body>
-    <!-- Background effects -->
-    <div class="grid-bg"></div>
-    <div class="particles" id="particles"></div>
-    <div class="glow-circle"></div>
-    <div class="ring"></div>
-    <div class="ring ring2"></div>
-    <div class="scanline"></div>
 
-    <!-- Corner decorations -->
-    <div class="corner corner-tl"></div>
-    <div class="corner corner-tr"></div>
-    <div class="corner corner-bl"></div>
-    <div class="corner corner-br"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#topo">ccm<b>.</b>informática<b>/</b>christiano</a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.menu').classList.toggle('open')">Menu</button>
+    <div class="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#competencias">Competências</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
 
-    <!-- Main content -->
-    <div class="container">
-        <div class="brackets">&lt; / &gt;</div>
-        <div class="avatar-wrap">
-            <div class="avatar-ring" id="avatarRingIndex"><img src="foto.png" alt="Foto de Christiano Cássio Miranda"></div>
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="dot"></span>TI · Sistemas · Dados — Minas Gerais</span>
+      <h1>Christiano Cássio <span>Miranda</span></h1>
+      <p class="role">Analista de Suporte N2/N3 · Infraestrutura · ERPs Linx e TOTVS · Dados e Automação</p>
+      <p class="lead">Mais de 30 anos em TI, unindo infraestrutura, sistemas e gestão. Hoje desenvolvo plataformas próprias de BI e automação com Python, SQL e Inteligência Artificial.</p>
+      <div class="cta">
+        <a class="btn primary" href="evidencias/Curriculo_Christiano_Ti2026.pdf" target="_blank" rel="noopener">Baixar currículo (PDF)</a>
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://www.linkedin.com/in/chriscassiomiranda/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/christianocassio" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="contact-line mono">
+        <span>(31) 97144-3766</span>
+        <span>chriscassiomiranda@gmail.com</span>
+        <span>João Monlevade – MG · disponível para BH e região</span>
+      </div>
+    </div>
+    <div class="photo" onclick="openPhoto()" title="Clique para ampliar">
+      <img src="foto.jpg" alt="Foto de Christiano Cássio Miranda">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>30+</b><span>anos de carreira em TI e automação</span></div>
+    <div class="stat"><b>40</b><span>CNPJs e 800 usuários sob gestão no Grupo Caxuxa</span></div>
+    <div class="stat"><b>15</b><span>projetos de integração entregues na Caxuxa</span></div>
+    <div class="stat"><b>181</b><span>cursos e certificações (≈307h, 2025–2026)</span></div>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="sec-head"><span class="num">01</span><h2>Sobre</h2></div>
+    <p>Especialista em <strong>gestão de TI, infraestrutura e automação comercial</strong>, com forte atuação no segmento de combustíveis, varejo e grandes operações corporativas.</p>
+    <p>Fui responsável pela TI do <strong>Grupo Caxuxa</strong>, rede de postos e restaurantes com cerca de 40 empresas e 800 usuários, onde coordenei 15 projetos de integração com Linx, MGS (Neutron), Nexxera e GetNet. Na <strong>Bemisa Mineração</strong>, estruturei do zero a TI de uma nova planta, com rede, fibra óptica, rádio enlace, Active Directory e Intune.</p>
+    <p>Hoje sou Analista de Suporte N2/N3 no CD da <strong>Pague Menos</strong> pela Voke, onde criei uma plataforma de gestão de impressoras locadas replicada em todos os CDs da rede. Curso Análise e Desenvolvimento de Sistemas na Anhanguera e uso Python, APIs e IA para automatizar processos.</p>
+  </div>
+</section>
+
+<section id="competencias">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Competências</h2></div>
+    <div class="skills">
+      <div class="skill"><h3>Suporte e Infraestrutura</h3><div class="chips"><span class="chip">Suporte N2/N3</span><span class="chip">Implantação de CPDs</span><span class="chip">Fibra óptica e rádio enlace</span><span class="chip">Cisco Meraki</span><span class="chip">Coletores Zebra e Honeywell</span><span class="chip">GLPI</span><span class="chip">Zendesk</span></div></div>
+      <div class="skill"><h3>Identidades e Cloud</h3><div class="chips"><span class="chip">Active Directory</span><span class="chip">Microsoft Intune</span><span class="chip">MFA</span><span class="chip">Microsoft Graph API</span><span class="chip">AWS Cloud Practitioner</span><span class="chip">AWS AI Practitioner</span></div></div>
+      <div class="skill"><h3>ERPs e Automação Comercial</h3><div class="chips"><span class="chip">Linx AutoSystem (CLC)</span><span class="chip">Linx Farma Big</span><span class="chip">TOTVS Protheus</span><span class="chip">PDV</span><span class="chip">TEF</span><span class="chip">NF-e / NFC-e / SPED</span><span class="chip">Medição de tanques</span></div></div>
+      <div class="skill"><h3>Dados e Desenvolvimento</h3><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">HTML, CSS e JavaScript</span><span class="chip">ODBC e APIs REST</span></div></div>
+      <div class="skill"><h3>IA e Automação</h3><div class="chips"><span class="chip">Claude e Claude Code</span><span class="chip">N8N</span><span class="chip">RPA com Python</span><span class="chip">Neo4j / Cypher</span><span class="chip">Prompting responsável</span></div></div>
+      <div class="skill"><h3>Gestão</h3><div class="chips"><span class="chip">Gestão de projetos</span><span class="chip">Contratos e fornecedores de TI</span><span class="chip">Auditoria e compliance</span><span class="chip">Scrum e Kanban</span><span class="chip">LGPD</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Projetos</h2></div>
+    <p class="sec-sub">Plataformas que criei ou coordenei, do suporte à operação. Os dados de clientes ficam fora deste site.</p>
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button class="on" data-f="todos">Todos</button>
+      <button data-f="dev">Desenvolvimento</button>
+      <button data-f="bi">BI e Dados</button>
+      <button data-f="integ">Integração e Automação</button>
+      <button data-f="web">Web</button>
+    </div>
+    <div class="projects">
+
+      <article class="proj" data-cat="dev integ">
+        <div class="meta"><span>Nov/2026 – atual</span><span class="status">● em uso</span></div>
+        <h3>Gestão de Impressoras Locadas</h3>
+        <div class="where">Voke · CDs da Pague Menos</div>
+        <p>Plataforma própria que acabou com a vistoria manual máquina por máquina.</p>
+        <ul>
+          <li>Coleta por IP: contador de páginas, nível de toner, inventário e status online/offline</li>
+          <li>Relatórios por e-mail e WhatsApp para a locadora e os técnicos</li>
+          <li>Conferência do faturamento de páginas e do consumo de toner</li>
+        </ul>
+        <div class="result">Replicada em todos os CDs da Pague Menos no Brasil.</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">Rede / IP</span><span class="chip">GitHub</span></div>
+        <div class="links"><a href="https://github.com/christianocassio/buscacontadoresimpressoras" target="_blank" rel="noopener">Ver código no GitHub →</a></div>
+      </article>
+
+      <article class="proj" data-cat="dev bi">
+        <div class="meta"><span>Nov/2026 – atual</span><span class="status">● em uso</span></div>
+        <h3>Inventário de Coletores de Dados</h3>
+        <div class="where">Voke · CD05 Pague Menos</div>
+        <p>Auditoria de 75 coletores próprios e 15 locados, conciliando por endereço MAC o inventário físico, o scan da rede Wi-Fi e o contrato de locação.</p>
+        <ul>
+          <li>Painel web com mapa de IPs e percentual online por modelo</li>
+          <li>Busca por série, IP ou MAC e relatórios em PDF</li>
+        </ul>
+        <div class="result">22 dispositivos sem cadastro e 10 coletores inativos identificados.</div>
+        <div class="chips"><span class="chip">HTML5</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">ReportLab</span></div>
+      </article>
+
+      <article class="proj" data-cat="dev bi">
+        <div class="meta"><span>Set/2026 – Out/2026</span><span class="status">● entregue</span></div>
+        <h3>Apuração de Pedágio Free Flow</h3>
+        <div class="where">RAC Veículos · João Monlevade</div>
+        <p>Plataforma web criada do zero, com apoio de IA, para regularizar as passagens Free Flow da frota locada antes do fim da anistia federal.</p>
+        <ul>
+          <li>Cruza a placa de cada passagem com o período de locação e identifica o cliente</li>
+          <li>Analíticos por veículo, contrato e cliente, com o débito de cada empresa</li>
+          <li>Módulo de viagens de motoristas freelancer</li>
+        </ul>
+        <div class="result">Mais de 11 mil passagens (2023–2026) apuradas e pagas dentro do prazo.</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Web</span><span class="chip">IA (Claude)</span></div>
+      </article>
+
+      <article class="proj" data-cat="dev bi">
+        <div class="meta"><span>Ago/2026 – atual</span><span class="status">● em produção</span></div>
+        <h3>Autosystem Analytics BI</h3>
+        <div class="where">Plataforma própria · Rede Caxuxa</div>
+        <p>Business Intelligence sobre o banco do ERP Linx AutoSystem para redes de postos de combustível.</p>
+        <ul>
+          <li>Vendas por filial e por dia, em tela e PDF, com gráficos</li>
+          <li>Estoque consolidado e Compras x Estoque, com autonomia dos tanques e alerta de compra urgente</li>
+          <li>Filtros multiempresa e logomarca do cliente configurável</li>
+        </ul>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">PDFKit</span></div>
+      </article>
+
+      <article class="proj" data-cat="dev bi">
+        <div class="meta"><span>Dez/2026 – atual</span><span class="status dev">● em desenvolvimento</span></div>
+        <h3>Alterdata BI Analytics</h3>
+        <div class="where">Plataforma própria · Contabilidade</div>
+        <p>BI para escritórios de contabilidade sobre o banco do Alterdata Pack, reaproveitando a arquitetura do Autosystem Analytics BI.</p>
+        <ul>
+          <li>Começa pelo módulo de DRE, a partir do plano de contas do próprio Alterdata</li>
+          <li>Acesso com os usuários e permissões dos contadores, em modo somente leitura</li>
+        </ul>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span></div>
+      </article>
+
+      <article class="proj" data-cat="integ">
+        <div class="meta"><span>2018 – 2023</span><span class="status">● em operação</span></div>
+        <h3>Faturamento Automático</h3>
+        <div class="where">Grupo Caxuxa · com MGS (Neutron)</div>
+        <p>Plataforma própria integrada ao Linx AutoSystem via ODBC. Depois do faturamento, envia ao cliente NF-e (DANFE e XML), boleto e comprovantes, com portal do cliente e painel online.</p>
+        <div class="result">Fim do envio manual de documentos para uma rede de cerca de 40 empresas.</div>
+        <div class="chips"><span class="chip">Linx AutoSystem</span><span class="chip">ODBC</span><span class="chip">NF-e</span><span class="chip">Gestão de projeto</span></div>
+      </article>
+
+      <article class="proj" data-cat="integ">
+        <div class="meta"><span>2018 – 2023</span><span class="status">● entregue</span></div>
+        <h3>Projetos de Integração</h3>
+        <div class="where">Grupo Caxuxa · 15 projetos</div>
+        <ul>
+          <li>D-TEF, POS e PDV móvel de pista em todos os postos e restaurantes</li>
+          <li>Conciliação automática de cartões (todas as bandeiras) e de extratos, com capital bancário Nexxera</li>
+          <li>NFC-e nos restaurantes, app de fidelidade, PAGFOR e LMC automático com medidores de tanque</li>
+          <li>Painel Gerencial em tempo real no PostgreSQL</li>
+        </ul>
+        <div class="chips"><span class="chip">Linx</span><span class="chip">Nexxera</span><span class="chip">GetNet</span><span class="chip">PostgreSQL</span></div>
+      </article>
+
+      <article class="proj" data-cat="web">
+        <div class="meta"><span>Anhanguera · ADS</span><span class="status">● entregue</span></div>
+        <h3>Site Institucional – Lar São José</h3>
+        <div class="where">Projeto de Extensão (ONU) · ILPI de João Monlevade</div>
+        <p>Site da instituição filantrópica de longa permanência para idosos, mantida pela Sociedade de São Vicente de Paulo.</p>
+        <ul>
+          <li>Doação por PIX com QR Code e botão de copiar a chave</li>
+          <li>Central de acessibilidade: alto contraste, leitor de voz, fonte para dislexia e atalhos</li>
+          <li>Seções de transparência, itens urgentes e ouvidoria</li>
+        </ul>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Acessibilidade</span></div>
+      </article>
+
+      <article class="proj" data-cat="web">
+        <div class="meta"><span>Netlify + GitHub</span><span class="status">● no ar</span></div>
+        <h3>Currículo e Portfólio Online</h3>
+        <div class="where">Este site</div>
+        <p>Desenvolvimento próprio, responsivo, com currículo para download, filtros de projetos e versão para impressão.</p>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Netlify</span></div>
+        <div class="links"><a href="https://github.com/christianocassio/ccminforportifolio" target="_blank" rel="noopener">Ver código no GitHub →</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Experiência</h2></div>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="when">Nov/2026 – atual</div>
+        <h3>Analista de Suporte de TI N2/N3</h3>
+        <div class="co">Voke · alocado na Pague Menos, CD05 Contagem – MG</div>
+        <ul>
+          <li>Suporte N2/N3 a 50 usuários diretos em recebimento, expedição, faturamento, almoxarifado e RH, com chamados no Zendesk.</li>
+          <li>Impressoras de etiquetas, coletores Zebra e Honeywell, desktops, notebooks e relógios de ponto.</li>
+          <li>Monitoramento dos 28 access points Cisco Meraki do CD, com alertas da central da matriz.</li>
+          <li>Criação das plataformas de gestão de impressoras e de inventário de coletores.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Set/2026</div>
+        <h3>Analista de Sistemas Jr (contrato determinado)</h3>
+        <div class="co">RAC Veículos · João Monlevade – MG</div>
+        <ul>
+          <li>Plataforma de apuração do pedágio Free Flow: mais de 11 mil passagens apuradas, cobradas e pagas antes da anistia federal.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul/2025 – Jul/2026</div>
+        <h3>Assistente de Suporte e Gestor de TI</h3>
+        <div class="co">Bemisa Mineração · Mina de Pedra Branca</div>
+        <ul>
+          <li>Estruturação do zero da TI da nova planta: rede local, fibra óptica e rádio enlace com redundância até a matriz.</li>
+          <li>Active Directory e Microsoft Intune, com políticas de autenticação segura.</li>
+          <li>Automação de diagnósticos de conformidade pela API do Microsoft Graph.</li>
+          <li>Suporte N2/N3 no GLPI e fiscalização de prestadores no BANCODOC.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Nov/2024 – Fev/2025</div>
+        <h3>Gerente Geral (contrato determinado)</h3>
+        <div class="co">Posto Vargem Linda</div>
+        <ul>
+          <li>Gestão de três unidades de negócio, medição automatizada de combustíveis e padronização fiscal.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Jan/2024 – Out/2024</div>
+        <h3>Técnico de Suporte e Implantação</h3>
+        <div class="co">Projetos Localiza (Arklok), Carrefour (Algar Tech), Itaú e Santander (Grupo Positivo)</div>
+        <ul>
+          <li>Imagens e homologação de equipamentos, manutenção de PDVs e periféricos, e migração de agências bancárias.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul/2018 – Dez/2023</div>
+        <h3>Gestor de Sistemas e TI</h3>
+        <div class="co">Grupo Caxuxa · via CCM Informática</div>
+        <ul>
+          <li>TI de cerca de 40 CNPJs e 800 usuários, com 15 projetos de integração entregues.</li>
+          <li>D-TEF, POS e PDV móvel de pista, NFC-e, fidelidade, PAGFOR e LMC automático.</li>
+          <li>Conciliação automática de cartões, capital bancário e extratos; relatórios para SPED e Alterdata.</li>
+          <li>Plataforma própria de faturamento automático com a MGS (Neutron), em operação até hoje.</li>
+        </ul>
+      </div>
+
+      <details class="older">
+        <summary>Ver carreira anterior (1992 – 2018)</summary>
+
+        <div class="job">
+          <div class="when">Ago/2013 – Jun/2018</div>
+          <h3>Gerente Comercial e Técnico de Suporte</h3>
+          <div class="co">Informinas Informática</div>
+          <ul><li>Suporte à automação de postos de combustíveis e direção comercial da unidade.</li></ul>
         </div>
-        <h1 class="name">
-            <span class="first-name">Christiano Cássio</span><br>
-            <span class="last-name">Miranda</span>
-        </h1>
-        <div class="divider"></div>
-        <p class="role">
-            Profissional de Ti, Programador e Analista de Dados<span class="typing-cursor"></span>
-        </p>
-        <a href="portfolio.html" class="enter-btn">Entrar</a>
+        <div class="job">
+          <div class="when">2009 – 2012</div>
+          <h3>Gestão Administrativa e Qualidade</h3>
+          <div class="co">Contatos Construções · Construtora Amarq</div>
+          <ul><li>Rotinas administrativas e financeiras de contratos e implantação de software de gestão integrada.</li></ul>
+        </div>
+        <div class="job">
+          <div class="when">Out/2002 – Ago/2009</div>
+          <h3>Consultor de TI e Automação</h3>
+          <div class="co">CCM Informática · Espírito Santo</div>
+          <ul><li>Negócio próprio de automação de postos: cerca de 30 postos atendidos, com bombas, PDV, TEF e rotinas fiscais.</li></ul>
+        </div>
+        <div class="job">
+          <div class="when">Nov/1999 – Set/2002</div>
+          <h3>Técnico de Comunicação de Dados</h3>
+          <div class="co">Informinas Informática</div>
+          <ul><li>Implantação de automação de postos em Minas Gerais e outros estados.</li></ul>
+        </div>
+        <div class="job">
+          <div class="when">Dez/1993 – Fev/1999</div>
+          <h3>Técnico de Microinformática e Programador</h3>
+          <div class="co">Setem Serviços Técnicos</div>
+          <ul><li>Sistemas internos em Access e Visual Basic.</li></ul>
+        </div>
+        <div class="job">
+          <div class="when">Out/1992 – Set/1993</div>
+          <h3>Menor Aprendiz</h3>
+          <div class="co">ArcelorMittal Brasil (Belgo Mineira)</div>
+          <ul><li>Projeto Curumim: formação em todo o processo produtivo siderúrgico.</li></ul>
+        </div>
+      </details>
+
     </div>
+  </div>
+</section>
 
-    <!-- Lightbox de zoom da foto -->
-    <div class="avatar-lightbox" id="avatarLightboxIndex">
-        <button class="lb-close" id="avatarLbCloseIndex" title="Fechar" aria-label="Fechar">&times;</button>
-        <div class="zoom-ring"><img src="foto.png" alt="Foto de Christiano Cássio Miranda em tamanho ampliado"></div>
-        <div class="lb-hint">clique fora ou pressione ESC para fechar</div>
+<section id="formacao">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Formação e Certificações</h2></div>
+    <div class="edu">
+      <div class="box">
+        <h3>Formação</h3>
+        <ul>
+          <li>Análise e Desenvolvimento de Sistemas (Tecnólogo)<small>Anhanguera · cursando, conclusão prevista em 2027</small></li>
+          <li>Ciências Contábeis<small>FASF · 1,5 ano concluído (trancado)</small></li>
+          <li>Técnico em Microinformática<small>Colégio Kennedy · concluído</small></li>
+          <li>Técnico em Ajustagem Mecânica, Siderurgia e Metalurgia<small>SENAI / Belgo Mineira · concluído</small></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Certificações (≈307h em 181 cursos)</h3>
+        <ul>
+          <li>Linx Academy · Certified Partner<small>84 cursos, ≈92h · Linx Core (CLC) AutoSystem, Linx Farma Big e Empório Pró</small></li>
+          <li>AWS Skill Builder<small>Cloud Practitioner e AI Practitioner (simulados e preparatórios)</small></li>
+          <li>Santander / DIO<small>≈117h · IA com Claude, Automação com N8N, Neo4j, Kafka e Microsoft Fabric</small></li>
+          <li>Treinamentos Bemisa<small>NR-22 CIPAMIN, NR-35 e Direção Defensiva (56h)</small></li>
+        </ul>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Status bar -->
-    <div class="status-bar">Desenvolvimento Próprio CCM Informática.ONLINE // Carreira desde 1993 OnLine</div>
+<section id="contato" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><h2>Contato</h2></div>
+    <div class="contact">
+      <a class="box" href="mailto:chriscassiomiranda@gmail.com"><span class="label">E-mail</span>chriscassiomiranda@gmail.com</a>
+      <a class="box" href="https://wa.me/5531971443766" target="_blank" rel="noopener"><span class="label">WhatsApp</span>(31) 97144-3766</a>
+      <a class="box" href="https://www.linkedin.com/in/chriscassiomiranda/" target="_blank" rel="noopener"><span class="label">LinkedIn</span>/in/chriscassiomiranda</a>
+      <a class="box" href="https://github.com/christianocassio" target="_blank" rel="noopener"><span class="label">GitHub</span>@christianocassio</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Particle generator -->
-    <script>
-        (function() {
-            var container = document.getElementById('particles');
-            var count = 30;
-            for (var i = 0; i < count; i++) {
-                var p = document.createElement('div');
-                p.className = 'particle';
-                p.style.left = Math.random() * 100 + '%';
-                p.style.animationDuration = (Math.random() * 10 + 8) + 's';
-                p.style.animationDelay = (Math.random() * 10) + 's';
-                p.style.width = (Math.random() * 3 + 1) + 'px';
-                p.style.height = p.style.width;
-                container.appendChild(p);
-            }
-        })();
-    </script>
+<footer>
+  Desenvolvimento próprio · CCM Informática · carreira desde 1992
+</footer>
 
-    <!-- Foto: clique para pausar o giro / duplo clique para ampliar 4x -->
-    <script>
-    (function(){
-        var ring = document.getElementById('avatarRingIndex');
-        var lightbox = document.getElementById('avatarLightboxIndex');
-        var closeBtn = document.getElementById('avatarLbCloseIndex');
-        if(!ring || !lightbox) return;
+<div class="lightbox" id="lightbox" onclick="closePhoto()"><img src="foto.png" alt="Foto ampliada de Christiano Cássio Miranda" loading="lazy"></div>
 
-        ring.addEventListener('click', function(){
-            ring.classList.toggle('paused');
-        });
-
-        ring.addEventListener('dblclick', function(){
-            lightbox.classList.add('open');
-        });
-
-        function closeLightbox(){ lightbox.classList.remove('open'); }
-        if(closeBtn) closeBtn.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', function(e){
-            if(e.target === lightbox) closeLightbox();
-        });
-        document.addEventListener('keydown', function(e){
-            if(e.key === 'Escape') closeLightbox();
-        });
-    })();
-    </script>
+<script>
+  function openPhoto(){document.getElementById('lightbox').classList.add('on')}
+  function closePhoto(){document.getElementById('lightbox').classList.remove('on')}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
+  const btns=document.querySelectorAll('.filters button');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const f=b.dataset.f;
+    document.querySelectorAll('.proj').forEach(p=>{
+      p.style.display=(f==='todos'||p.dataset.cat.split(' ').includes(f))?'':'none';
+    });
+  }));
+</script>
 </body>
 </html>
